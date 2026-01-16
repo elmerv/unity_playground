@@ -1,0 +1,2154 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>DOCUMENTATION.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="fluid-frenzy-documentation">Fluid Frenzy Documentation</h1>
+<h2 id="table-of-contents">Table of contents</h2>
+<ol>
+<li><a href="#about">About</a>
+<ol>
+<li><a href="#key-features">Key Features</a></li>
+<li><a href="#contents">Contents</a></li>
+<li><a href="#requirements">Requirements</a></li>
+<li><a href="#limitations">Limitations</a></li>
+<li><a href="#pipeline-support">Pipeline Support</a></li>
+<li><a href="#platform-support">Platform Support</a></li>
+</ol>
+</li>
+<li><a href="#installation">Installation</a>
+<ol>
+<li><a href="#installation-packagemanager">Package Manager</a></li>
+<li><a href="#installation-unitypackage">Unity Package File</a></li>
+</ol>
+</li>
+<li><a href="#samples">Samples</a>
+<ol>
+<li><a href="#samples-import">Importing Samples</a></li>
+<li><a href="#samples-running">Running Samples</a></li>
+<li><a href="#samples-pipelines">Render Pipelines</a></li>
+<li><a href="#samples-controls">Controls</a></li>
+<li><a href="#samples-river">River</a></li>
+<li><a href="#samples-grandcanyon">Grand Canyon</a></li>
+<li><a href="#samples-watermodifiers">Water Modifiers</a></li>
+<li><a href="#samples-volcano">Volcano</a></li>
+<li><a href="#samples-terraform">Terraform</a></li>
+</ol>
+</li>
+<li><a href="#setup">Setup</a>
+<ol>
+<li><a href="#setup-water-simulation">Water Simulation</a></li>
+<li><a href="#setup-terraform-simulation">Terraform Simulation</a></li>
+<li><a href="#setup-simulation-regions">Simulation Regions</a></li>
+<li><a href="#setup-urp">Universal Render Pipeline</a></li>
+</ol>
+</li>
+<li><a href="#fluid-simulation-components">Fluid Simulation Components</a>
+<ol>
+<li><a href="#fluid-simulation">Fluid Simulation</a></li>
+<li><a href="#flux-fluid-simulation-settings">Flux Fluid Simulation Settings</a></li>
+<li><a href="#flow-fluid-simulation-settings">Flow Fluid Simulation Settings</a></li>
+<li><a href="#foam-layer">Foam Layer</a></li>
+<li><a href="#foam-settings">Foam Layer Settings</a></li>
+<li><a href="#flowmapping">Flow Mapping</a></li>
+<li><a href="#flowmap-settings">Flow Mapping Settings</a></li>
+<li><a href="#erosion-layer">Erosion Layer</a></li>
+<li><a href="#terraform-layer">Terraform Layer</a></li>
+<li><a href="#particle-generator">Fluid Particle Generator</a></li>
+<li><a href="#fluid-rigidbody">Fluid Rigidbody</a></li>
+<li><a href="#fluid-rigidbody-lite">Fluid Rigidbody Lite</a></li>
+<li><a href="#fluid-simulation-obstacle">Fluid Simulation Obstacle</a></li>
+<li><a href="#fluid-simulation-event">Fluid Event Trigger</a></li>
+</ol>
+</li>
+<li><a href="#fluid-rendering-components">Fluid Rendering Components</a>
+<ol>
+<li><a href="#water">Water</a></li>
+<li><a href="#lava">Lava</a></li>
+<li><a href="#shadow-grabber">Shadows</a></li>
+<li><a href="#particle-shaders">Particles</a></li>
+<li><a href="#hdrp-water-system">HDRP Water System</a></li>
+</ol>
+</li>
+<li><a href="#terrain">Terrain</a></li>
+<li><a href="#fluid-modifiers">Fluid Modifiers</a>
+<ol>
+<li><a href="#fluid-modifier-volume">Fluid Modifier Volume</a></li>
+<li><a href="#fluid-modifier-waves">Fluid Modifier Waves</a></li>
+<li><a href="#fluid-modifier-pressure">Fluid Modifier Pressure</a></li>
+</ol>
+</li>
+<li><a href="#interaction-scripting">C# Interaction &amp; Scripting </a></li>
+<li><a href="#using-shadergraph">Using ShaderGraph</a></li>
+<li><a href="#tiled-simulation">Tiled Simulation</a></li>
+<li><a href="#physics-colliders">Physics Colliders</a></li>
+<li><a href="#simulation-debug-editor">Simulation Debugger</a></li>
+<li><a href="#tiled-simulation">Third-party Support</a></li>
+<li><a href="#future-updates-roadmap">Future Updates &amp; Roadmap</a></li>
+</ol>
+<div style="page-break-after: always;"></div>
+<p><a name="about"></a></p>
+<h2 id="1-about-fluid-frenzy">1. About Fluid Frenzy</h2>
+<p>Fluid Frenzy is an interactive GPU-accelerated fluid simulation and renderer designed specifically for use with Unity Terrain and Custom terrains. This project aims to provide developers with a powerful toolset to create realistic, fun, interactive and immersive fluid dynamics in their Unity projects.</p>
+<p><a name="key-features"></a></p>
+<h3 id="key-features">Key Features</h3>
+<ul>
+<li>Real-time fluid simulation: Utilizing GPU acceleration for fast and interactive fluids.</li>
+<li>Seamless integration with Unity Terrain: Easily add fluid elements to your Unity Terrain for a more immersive environment.</li>
+<li>Custom terrain support: Compatible with custom terrains to give developers more flexibility in their projects.</li>
+<li>Advanced rendering capabilities: Create stunning visual effects with the built-in renderer and Universal Render Pipeline.</li>
+<li>Multiple fluid layers: Create complex interactions between different types of fluids, such as water and lava, that can mix and solidify into terrain surfaces like rock.</li>
+<li>Terrain erosion: Simulate erosion effects on terrain surfaces as fluids flow over them, creating realistic effects over time.</li>
+<li>Dynamic object interaction: Objects in the fluid can interact realistically, with buoyancy effects and advection as they move through the fluid simulation.</li>
+<li>Fluid modifiers: Customize the behavior of the fluid simulation with modifiers like waves, pressure fields, and whirlpools to create dynamic and visually interesting effects in your project.</li>
+<li>Universal Render Pipeline: Supports Universal Render Pipeline with minimal extra setup as all features, components, and shaders are useable in both Built-in and URP.</li>
+</ul>
+<p><a name="contents"></a></p>
+<h3 id="contents">Contents</h3>
+<ol>
+<li>Fluid Simulation Scripts &amp; Resources
+<code>Runtime\Simulation</code></li>
+<li>Fluid Rendering Scripts &amp; Resources
+<code>Runtime\Rendering</code></li>
+<li><a name="keyfeatures-samples">Sample Scenes</a>
+<ol>
+<li>River <code>Samples~\River\River.unity</code></li>
+<li>Grand Canyon <code>Samples~\GrandCanyon\GrandCanyon.unity</code></li>
+<li>Water Modifiers <code>Samples~\WaterModifiers\WaterModifiers.unity</code></li>
+<li>Volcano <code>Samples~\Volcano\Volcano.unity</code></li>
+<li>Terraform <code>Samples~\Terraform\Terraform.unity</code></li>
+</ol>
+</li>
+<li>Documentation
+<code>DOCUMENTATION.pdf</code>
+<code>DOCUMENTATION.html</code>
+<code>Documentation~\DOCUMENTATION.md</code></li>
+</ol>
+<p><a name="requirements"></a></p>
+<h3 id="requirements">Requirements</h3>
+<table>
+<thead>
+<tr>
+<th>Hardware/Software</th>
+<th>Version</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unity</td>
+<td>2021.3 or newer</td>
+</tr>
+<tr>
+<td>OS</td>
+<td>Windows 10 or newer</td>
+</tr>
+<tr>
+<td>GPU</td>
+<td>Nvidia GTX 1050 equivalent or higher</td>
+</tr>
+<tr>
+<td>Graphics API</td>
+<td>DirectX 11. DirectX 12. Vulkan. WebGL 2(Beta).</td>
+</tr>
+<tr>
+<td>Shader Model</td>
+<td>Recommended: 5.0. Minimum: 3.0</td>
+</tr>
+<tr>
+<td>Renderpipeline</td>
+<td>Built-in. Universal Render Pipeline</td>
+</tr>
+</tbody>
+</table>
+<p><a name="limitations"></a></p>
+<h3 id="limitations">Limitations</h3>
+<ul>
+<li>Fluid Frenzy is a <a href="https://en.wikipedia.org/wiki/Shallow_water_equations">2.5D/<em>Shallow Water Equation</em></a> fluid simulation that is achieved by storing the height of the fluid in a 2D texture (X, Z). This method restricts the simulation to having only one height per pixel, thereby preventing the fluid from flowing both under and over objects simultaneously.</li>
+<li>The fluid simulation has a maximum speed limit determined by the 2.5D implementation used. In this simulation, the fluid is represented in a 2D texture where each pixel corresponds to a specific size in the world. The fluid can only move one pixel per step, resulting in a maximum speed limit based on the pixel's world units per frame. The simulation attempts to adjust automatically when the dimensions are scaled, but there is a limit to how fast or slow the fluid can move.</li>
+<li>Multiplayer is not supported in Fluid Frenzy since syncing the data over the network takes too much bandwidth and there is no guarantee simulations run in sync and stay in sync due to latency.</li>
+<li>Fluid Frenzy's WebGL 2 support is currently in beta. There is the possibility of bugs when running in WebGL 2. Please report them if you encounter them.</li>
+<li>WebGL 2 does not support Compute Shaders, for this reason, the GPU particle system used for steam when water/lava interact does not work on WebGL 2. In the future, WebGPU should support this but there are still some bugs within Unity that cause instability with Fluid Frenzy.</li>
+<li>Older Unity versions below Unity 2021.3 are not officially supported. Unity 2020.3 is functional as of 01-04-2025 but may not have feature parity and constant support. Support may be added on request depending on the amount of work.</li>
+</ul>
+<p><a name="pipeline-support"></a></p>
+<h3 id="pipeline-support">Pipeline Support</h3>
+<p>Fluid Frenzy supports all pipelines. Please refer to the table below for each version and the corresponding supported pipeline features. There are some differences between pipelines; for example, HDRP recommends using ShaderGraph to create shaders instead of writing custom shaders.</p>
+<p>As a result, all shaders have HDRP-specific versions created in ShaderGraph, which should be used in place of custom shaders. The exception is the FluidFrenzy/Water shader, which remains a custom shader. To minimize compatibility issues across different Unity versions, support is limited to Unity 6000.0 and above for HDRP.</p>
+<table>
+<thead>
+<tr>
+<th>Unity Version</th>
+<th>Built-in Render Pipeline</th>
+<th>Universal Render Pipeline</th>
+<th>High Definition Render Pipeline</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2021.3</td>
+<td>✅ <strong><span style="color:green;">Supported</span></strong></td>
+<td>✅ <strong><span style="color:green;">Supported</span></strong></td>
+<td>❌ <strong><span style="color:red;">Not Supported</span></strong></td>
+</tr>
+<tr>
+<td>2022.3</td>
+<td>✅ <strong><span style="color:green;">Supported</span></strong></td>
+<td>✅ <strong><span style="color:green;">Supported</span></strong></td>
+<td>❌ <strong><span style="color:red;">Not Supported</span></strong></td>
+</tr>
+<tr>
+<td>6000.0</td>
+<td>✅ <strong><span style="color:green;">Supported</span></strong></td>
+<td>✅ <strong><span style="color:green;">Supported</span></strong></td>
+<td>🟠 <strong><span style="color:orange;">Beta</span></strong></td>
+</tr>
+<tr>
+<td>6000.1</td>
+<td>✅ <strong><span style="color:green;">Supported</span></strong></td>
+<td>✅ <strong><span style="color:green;">Supported</span></strong></td>
+<td>🟠 <strong><span style="color:orange;">Beta</span></strong></td>
+</tr>
+</tbody>
+</table>
+<p><a name="platform-support"></a></p>
+<h3 id="platform-support">Platform Support</h3>
+<table>
+<thead>
+<tr>
+<th>Platform</th>
+<th>State</th>
+<th>Comments</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows</td>
+<td><strong><span style="color:green;">Supported</span></strong></td>
+<td>Fully supported.</td>
+</tr>
+<tr>
+<td>macOS</td>
+<td><strong><span style="color:red;">Unknown</span></strong></td>
+<td>Untested, no device to develop or test</td>
+</tr>
+<tr>
+<td>Linux</td>
+<td><strong><span style="color:green;">Supported</span></strong></td>
+<td>Supported through Vulkan</td>
+</tr>
+<tr>
+<td>Android</td>
+<td><strong><span style="color:green;">Supported</span></strong></td>
+<td>Supported, performance varies per device</td>
+</tr>
+<tr>
+<td>iOS</td>
+<td><strong><span style="color:red;">Unknown</span></strong></td>
+<td>Untested, no device to develop or test</td>
+</tr>
+<tr>
+<td>WebGL</td>
+<td><strong><span style="color:green;">Supported</span></strong></td>
+<td>Supported, except GPU Particles (steam/splash) and FluidRigidBody. Use FluidRigidBodyLite instead</td>
+</tr>
+<tr>
+<td>WebGPU</td>
+<td><strong><span style="color:orange;">Experimental</span></strong></td>
+<td>Experimental due to Unity bugs</td>
+</tr>
+<tr>
+<td>VR</td>
+<td><strong><span style="color:green;">Supported</span></strong></td>
+<td>Tested on Quest 1, performance varies per device</td>
+</tr>
+</tbody>
+</table>
+<p><a name="installation"></a></p>
+<h2 id="2-installation">2. Installation</h2>
+<p><a name="installation-packagemanager"></a></p>
+<h3 id="package-manager">Package Manager</h3>
+<ol>
+<li>Open your Unity Project</li>
+<li>Open the <code>Package Manager</code>
+<br><img src="documentation~/images/packagemanager_open.png" alt="Package Manager Open"><br></li>
+<li>In the Package Manager select <code>My Assets</code></li>
+<li>Select the <code>Fluid Frenzy</code> package.</li>
+<li>Click the <code>Download</code> button in the top right.
+<br><img src="documentation~/images/packagemanager_download.png" alt="Package Manager Download"><br></li>
+<li>After the download has finished click the <code>Import #VERSION to project</code> button.</li>
+<li>This will open the Import Unity Package window. Click Import.</li>
+<li>The core package should now be imported. The samples are not automatically imported to reduce the package bloating your project. If you want to import the sample scenes please follow the steps <a href="#samples">here</a>.</li>
+</ol>
+<p><a name="installation-unitypackage"></a></p>
+<h3 id="unity-package-file">Unity Package File</h3>
+<p>If you have previously downloaded the package you can add the project by importing the <code>Fluid Frenzy.unitypackage</code> manually.</p>
+<ol>
+<li>Add the package through <em>Assets &gt; Import Package &gt; Custom Package</em>.</li>
+<li>Select the <em>.unitypackage</em> file for Fluid Frenzy. The previously downloaded package is generally stored in:
+<ul>
+<li>windows: <code>C:\Users\USERNAME\AppData\Roaming\Unity\Asset Store-5.x\Frenzy Byte\Shaders</code> where USERNAME windows account user name.</li>
+<li>macos: <code>~/Library/Unity/Asset Store-5.x/Frenzy Byte/Shaders</code></li>
+<li>linux: <code>~/.local/share/unity3d/Asset Store-5.x/Frenzy Byte/Shaders</code></li>
+</ul>
+</li>
+<li>This will add the package to the <code>Package Manager</code>.</li>
+<li>The core package should now be imported. If you want to import the sample scenes please follow the steps <a href="#samples">here</a>.</li>
+</ol>
+<div style="page-break-after: always;"></div>
+<p><a name="samples"></a></p>
+<h2 id="3-samples">3. Samples</h2>
+<p><strong>Important Info! To prevent project bloat the samples are not imported into your Assets folder by default. Follow the instructions below to import them.</strong></p>
+<p>Fluid Frenzy contains five sample scenes to showcase the functionality and help with understanding how to work with the fluid simulation. You can import the samples using the <em>Package Manager</em>.</p>
+<p><a name="samples-import"></a></p>
+<h3 id="importing-samples">Importing Samples</h3>
+<ol>
+<li>Open the <code>Package Manager</code>.
+<br><img src="documentation~/images/packagemanager_open.png" alt="Package Manager Open"><br></li>
+<li>Select <code>In Project</code>.</li>
+<li>Select <code>Fluid Frenzy</code> in the list under <strong><code>Packages - Frenzy Byte</code></strong>.</li>
+<li>Go to the <code>Samples</code> tab.</li>
+<li>Click the <code>Import</code> button.
+<br><img src="documentation~/images/packagemanager_importscenes.png" alt="Package Manager Import Scenes"><br></li>
+</ol>
+<p><a name="samples-pipelines"></a></p>
+<h3 id="universal-render-pipeline">Universal Render Pipeline</h3>
+<p>All samples withing the package are designed for the Built-in Render Pipeline but are functional with all Render Pipelines.
+When opening the samples with the Universal or High-Definition Render Pipeline active the sample materials are automatically upgraded when opening the sample scene.</p>
+<p><a name="samples-running"></a></p>
+<h3 id="running-samples">Running Samples</h3>
+<p>To run the samples, open any of the scenes in the <code>Assets/Samples/Fluid Frenzy/1.0.7/Samples</code> folder and click play. Scenes can be loaded at run-time in the <strong>Scenes</strong> tab in the UI. There are several options in the UI <em>Input Tab</em> to select from. Control the fluid input type, fluid rigid body spawning, boat driving and &quot;FlyCam&quot;.</p>
+<p><img src="documentation~/images/samples_ui.png" alt="Samples UI"></p>
+<p><em>Note: The samples optionally use the <a href="https://docs.unity3d.com/Packages/com.unity.postprocessing@3.4/manual/Installation.html">Unity Post-Processing package</a> for higher-quality visuals. It will be automatically enabled if the Post-Processing package is imported into the project.</em></p>
+<p><a name="samples-controls"></a></p>
+<h3 id="controls">Controls</h3>
+<ul>
+<li>F1 - select the <em>Fly Cam</em> to fly around the scene using the <em>'WASD'</em> keys and mouse.</li>
+<li>F2 - select the <em>Offset Cam</em> which follows around the <em>Player Boat</em>.</li>
+<li>F3 - select the <em>Third Person Cam</em> which follows around the <em>Player Boat</em>.</li>
+<li>F4 - select the <em>Smooth Third Person Cam</em> which follows around the <em>Player Boat</em>.</li>
+<li>F5 - select the <em>Orbit Cam</em> which orbits around the <em>Player Boat</em> and can be controlled with the mouse.</li>
+<li>F6 - enables the <em>RTS Cam</em> which can be used to pan over the scene using the <em>'WASD'</em> keys.</li>
+<li>1-5 - select the simulation input mode depending on the scene loaded. 1 Is always water.</li>
+<li>'WASD' - controls the <em>Fly Cam</em>, <em>RTS Cam</em>, and the <em>Player Boat</em>, allowing you to move forward.</li>
+<li>Arrows - rotates the <em>Fly Cam</em> and <em>RTS Cam</em>.</li>
+<li>Mouse Left - when held rotates <em>Fly Cam</em> and <em>RTS Cam</em> when moving the mouse.</li>
+<li>Mouse Right - when held adds the selected fluid/terrain to the simulation at the mouse location.</li>
+</ul>
+<p><a name="samples-river"></a></p>
+<h3 id="river">River</h3>
+<p><img src="documentation~/images/sample_river.png" alt="River Sample"></p>
+<p>The River sample shows the use of <a href="#fluid-modifier-volume">Fluid Modifier Volume</a> adding water from multiple sources to create three river branches. The camera starts at the end of one of these branches with a boat that can be driven across the scene. Water flows out of the scene due to the <em>Open Borders</em> functionality of the fluid simulation to prevent flooding of the scene. This scene makes use of the Unity Terrain so modifying the terrain in realtime- is not possible.</p>
+<div style="page-break-after: always;"></div>
+<p><a name="samples-grandcanyon"></a></p>
+<h3 id="grand-canyon">Grand Canyon</h3>
+<p><img src="documentation~/images/sample_grandcanyon.png" alt="Grand Canyon Sample"></p>
+<p>The Grand Canyon sample shows the use of <a href="#fluid-modifier-volume">Fluid Modifier Volume</a> adding water from multiple sources on top of the canyon filling the canyon below. The camera starts a boat that can be driven across the scene. Water stays in the scene due to the <em>Open Borders</em> functionality of the fluid simulation being disabled causing the scene to eventually flood. This scene makes use of the Unity Terrain so modifying the terrain in real-time is not possible.</p>
+<p><a name="samples-watermodifers"></a></p>
+<h3 id="water-modifiers">Water Modifiers</h3>
+<p><img src="documentation~/images/sample_watermodifiers.png" alt="Water Modifiers Sample"></p>
+<p>The Water Modifiers sample shows the use of <a href="#fluid-modifier-waves">Fluid Modifier Waves</a> to create different types of waves, <a href="#fluid-modifier-volume">Fluid Modifier Volume</a> to create a vortex, and <a href="#fluid-rigidbody">Fluid Rigidbody</a> showcasing buoyancy and advection of objects. The camera starts overlooking the vortex, you can add water and spawn <a href="#fluid-rigidbody">Fluid Rigid Bodies</a> using the mouse.</p>
+<p><a name="samples-volcano"></a></p>
+<h3 id="volcano">Volcano</h3>
+<p><img src="documentation~/images/sample_volcano.png" alt="Volcano Sample"></p>
+<p>The Volcano scene showcases that different fluids can be rendered like lava. This scene uses the <a href="#lava">Lava Surface</a> <a href="#fluid-rendering-components">Fluid Renderer</a> to create an erupting volcano. This scene makes use of the Unity Terrain so modifying the terrain in real-time is not possible.</p>
+<p><a name="samples-terraform"></a></p>
+<h3 id="terraform">Terraform</h3>
+<p><img src="documentation~/images/sample_terraform.png" alt="Terraform Sample"></p>
+<p>The Terraform scene showcases God Game simulation with two types of fluid interacting with each other and erosion of the top sand layer. Water and Lava are automatically added to the scene from different locations and when they touch they turn into rocky terrain and steam. Fluid and Terrain can be added using the mouse input as described in the controls section. This scene makes use of a custom terrain allowing modifications to be made to it in real-time by adding erodible sand, or non-erodible rock and vegetation.</p>
+<p><a name="samples-simpleterraform"></a></p>
+<h3 id="simple-terraform">Simple Terraform</h3>
+<p><img src="documentation~/images/sample_terraform.png" alt="Terraform Sample"></p>
+<p>The Simple Terraform scene a minimal version of the terraform simulation, it has a simpler UI so that it's scripts be be easily copied to other scenes.
+*Note: The scripts, scene and UI components in this sample are setup with specific type of terrain layers and fluids. If you wish to reuse the scripts make sure your scene is setup the same or modify your layers accordingly</p>
+<p><a name="samples-tiledsimulation"></a></p>
+<h3 id="tiled-simulation">Tiled Simulation</h3>
+<p>Demonstrates multiple simulations that neighbour each other on different <strong>Terrain</strong> tiles interacting with each other. In this sample fluid from each tile can flow into it's neighbouring tile. Allowing the creation of larger and non-square scenes.
+More information can be found <a href="#8-tiled-simulations-beta">here</a></p>
+<p><a name="samples-runtimesetup"></a></p>
+<h3 id="runtime-setup">Runtime Setup</h3>
+<p>Demonstrates how to setup a fluid simulation at runtime. This can be useful for when a game makes use of procedurally generated terrain that does not exist before entering playmode.</p>
+<div style="page-break-after: always;"></div>
+<p><a name="setup"></a></p>
+<h2 id="4-setup">4. Setup</h2>
+<p>Fluid Frenzy is easy and quick to set up ready for use with just a few clicks. To set up a scene to use Fluid Frenzy follow the steps below:
+<sub>*Note that Fluid Frenzy has two Fluid Simulation methods called <strong>Flux</strong> and <strong>Flow</strong> and the is the users choice which version they wish to use.</sub>
+<a name="setup-water-simulation"></a></p>
+<h3 id="water-simulation">Water Simulation</h3>
+<p>These steps will describe how to set up a fluid simulation that will simulate and render water.</p>
+<p><img src="documentation~/images/gameobject_fluidfrenzy_watersimulation.png" alt="Water Simulation Setup"></p>
+<ol>
+<li><em>(Optional)</em> Select the Terrain you want to fluid simulation to interact with.</li>
+<li>Add a <a href="#fluid-simulation">Fluid Simulation</a> by clicking the GameObject menu and selecting <em><code>Fluid Frenzy &gt; Flux &gt; Create Water Simulation</code></em> or <em><code>Fluid Frenzy &gt; Flow &gt; Create Water Simulation</code></em>.</li>
+<li>You should now have a GameObject in your Scene Hierarchy named WaterSimulation with 4 Components:
+<ul>
+<li>Fluid Simulation</li>
+<li>Foam Layer</li>
+<li>Fluid Flow Mapping</li>
+<li>Water Surface</li>
+</ul>
+</li>
+<li>If you followed step 1 go to step 5. The Terrain and its settings have been automatically assigned to the Fluid Simulation Component. If you did not follow step 1 you will have to assign the following fields:
+<ul>
+<li>Dimension: The size of your simulation/terrain domain.</li>
+<li>Terrain Type: <strong>Unity Terrain</strong>, <strong>Heightmap</strong>, <strong>Simple Terrain</strong> which specifies the type of terrain you wish to use.</li>
+<li>Terrain/<a href="#terrain">Simple Terrain</a>/Heightmap: The object you want the Fluid Simulation to interact with.</li>
+</ul>
+</li>
+<li>Fluid settings, assets, and materials are automatically created in the folder of your scene. You can tweak these values to your liking.</li>
+<li>Add a <a href="#fluid-modifier-volume">Fluid Modifier Volume</a> by clicking the GameObject menu and selecting <em><code>Fluid Frenzy &gt; Fluid Source</code></em>.</li>
+<li>Setup the new Fluid Modifier by placing it in the desired location in the scene and setting up the settings in the Inspector</li>
+</ol>
+<p>You now have a functional Fluid Simulation using Fluid Frenzy. Hit Play and see your Terrain being flooded by water!</p>
+<p><a name="setup-terraform-simulation"></a></p>
+<h3 id="terraform-simulation">Terraform Simulation</h3>
+<p><img src="documentation~/images/gameobject_fluidfrenzy_terraform.png" alt="Terraform Simulation Setup"></p>
+<p>These steps will describe how to set up a fluid simulation that will simulate god game-like terraforming. The simulation supports fluids of water and lava, erosion and fluid mixing to turn water and lava into rock. In the current version of <strong>Fluid Frenzy</strong> terraforming only works the <a href="#terraform-terrain">Terraform Terrain</a>.</p>
+<ol>
+<li>Add a <a href="#terraform-terrain">Terraform Terrain</a> to your scene by clicking the GameObject menu and selecting <em><code>Fluid Frenzy &gt; Terraform Terrain</code></em>.</li>
+<li>Set up your <a href="#terraform-terrain">Terraform Terrain</a> by assigning all required settings.</li>
+<li>Set up the newly created <a href="#terraform-terrain">Terraform Terrain</a> to your liking.</li>
+<li>Select your <a href="#terraform-terrain">Terraform Terrain</a> and add a Terraform Simulation by clicking <em><code>Fluid Frenzy &gt; Flux &gt; Terraform Simulation</code></em> or <em><code>Fluid Frenzy &gt; Flow &gt; Terraform Simulation</code></em>.</li>
+<li>Fluid settings, assets, and materials are automatically created in the folder of your scene. You can tweak these values to your liking.</li>
+<li>Add a <a href="#fluid-modifier-volume">Fluid Modifier Volume</a> by clicking the GameObject menu and selecting <em><code>Fluid Frenzy &gt; Fluid Source</code></em>.</li>
+<li>Set up the new Fluid Modifier by placing it in the desired location in the scene and setting up the settings in the Inspector. You can change the layer to control which fluid the modifier should add to. Layer 1 is Water while Layer 2 is Lava.</li>
+</ol>
+<p>You now have a functional Terraform Simulation using Fluid Frenzy. Hit Play and see your Terrain being filled with water and lava!</p>
+<p><a name="setup-simulation-regions"></a></p>
+<h3 id="simulation-regions">Simulation Regions</h3>
+<p>As of version 1.2.1 a simulation does not need to match the exact size of the <strong>Unity Terrain</strong> and can be smaller to cover only a select region by setting a smaller <strong>Dimension</strong> and moving the simulation to the desired location.</p>
+<p>The simulation can also be non-square by setting the <strong>Number Of Cells</strong> of the <a href="#flux-fluid-simulation-settings">Fluid Simulation Settings</a> to a non-square size.
+It is recommended to set the <strong>Dimension Mode</strong> to <em>CellSize</em> and scale the <strong>dimensions</strong> of the fluid simulation using <strong>World Space Cell Size</strong> of the <a href="#fluid-simulation">Fluid Simulation</a>. This will help the simulation run at a constant speed in both directions as it will maintain the correct aspect ratio.</p>
+<p><sub> Note: Mixing square and non-square dimensions and <strong>Number Of Cells</strong>
+is possible but not recommended as the aspect ratio correction code might not match at all configurations.</sub></p>
+<p><sub> Note: Non square simulation regions are currently only officially supported on the <strong>Unity Terrain</strong> mode of the fluid simulation, support for other modes is not guaranteed but will be added in the future.</sub></p>
+<p><a name="setup-urp"></a></p>
+<h3 id="universal-render-pipeline">Universal Render Pipeline</h3>
+<p>Fluid Frenzy supports seamless integrating with Unity's <a href="https://unity.com/srp/universal-render-pipeline">Universal Render Pipeline</a>.
+Almost all simulation and rendering components are interchangeable between Built-in and URP without having to assign new shaders or materials.
+The following features require configuration changes of the <a href="https://docs.unity3d.com/6000.0/Documentation/Manual/urp/universalrp-asset.html">Universal Render Pipeline Asset</a>.</p>
+<ul>
+<li>
+<h4 id="screenspace-refraction">Screenspace Refraction</h4>
+When <strong>Screenspace Refraction</strong> is enabled on the FluidFrenzy/Water shader/material URP requires the following setting to be enabled:
+<img src="documentation~/images/urp_opaque_texture.png" alt="URP Opaque Texture"></li>
+</ul>
+<p><a name="setup-hdrp"></a></p>
+<h3 id="high-definition-render-pipeline">High-Definition Render Pipeline</h3>
+<p>Fluid Frenzy support for HDRP requires different shaders on most materials. This is due to Unity recommending the use of ShaderGraph to create custom shaders for future compatibility with newer features. The one exception for this is the <strong>FluidFrenzy/Water</strong> shader, which is interchangeable with URP and Built-in. The table below will show which shader to use for which rendering feature.</p>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Built-in</th>
+<th>Universal Render Pipeline (URP)</th>
+<th>High Definition Render Pipeline (HDRP)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WaterSurface</td>
+<td>FluidFrenzy/Water</td>
+<td>FluidFrenzy/Water</td>
+<td>FluidFrenzy/Water</td>
+</tr>
+<tr>
+<td>WaterSurfaceHDRP</td>
+<td>N/A</td>
+<td>N/A</td>
+<td>FluidFrenzy/HDRP/WaterSurfaceHDRP</td>
+</tr>
+<tr>
+<td>LavaSurface</td>
+<td>FluidFrenzy/Lava</td>
+<td>FluidFrenzy/Lava</td>
+<td>FluidFrenzy/HDRP/Lava</td>
+</tr>
+<tr>
+<td>TerraformTerrain</td>
+<td>Fluidfrenzy/TerraformTerrain</td>
+<td>Fluidfrenzy/TerraformTerrain</td>
+<td>FluidFrenzy/HDRP/TerraformTerrain</td>
+</tr>
+<tr>
+<td>FluidParticleGenerator</td>
+<td>FluidFrenzy/ProceduralParticle (or Unlit)</td>
+<td>FluidFrenzy/ProceduralParticle (or Unlit)</td>
+<td>FluidFrenzy/HDRP/ProceduralParticle (or Unlit)</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<div style="page-break-after: always;"></div>
+<p><a name="fluid-simulation-components"></a></p>
+<h2 id="5-fluid-simulation-components">5. Fluid Simulation Components</h2>
+<p>These are all the components that control and extend the simulation.</p>
+<p><a name="fluid-simulation"></a></p>
+<h3 id="fluxflow-fluid-simulation">Flux/Flow Fluid Simulation</h3>
+<p><strong>Flux Fluid Simulation</strong> and <strong>Flow Fluid Simulation</strong> are the core components of Fluid Frenzy. Both simulations handle the full simulation and the components attached to it using a different method. The user can choose which to simulation to use in their scene depending on which is more suitable for their needs.</p>
+<p><strong>Flux Fluid Simulation</strong> makes use a Flux based <a href="https://www.researchgate.net/publication/4295561_Fast_Hydraulic_Erosion_Simulation_and_Visualization_on_GPU">algorithm</a> where the inflow/outflow from/to each neighbouring sell is calculated. The outflow field is used to modify the height of the fluid field to create waves and can be converted into a velocity field.</p>
+<table>
+<thead>
+<tr>
+<th>Pros</th>
+<th>Cons</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stable at any height</td>
+<td>Higher performance cost.</td>
+</tr>
+<tr>
+<td>Smoother waves.</td>
+<td>Higher VRAM usage.</td>
+</tr>
+<tr>
+<td>Allows for more velocity solving (vortices).</td>
+<td>Decoupled Wave/Velocity causing velocity field and <a href="#flowmapping">Flow Mapping</a> to lag behind abruptly changing waves.</td>
+</tr>
+<tr>
+<td>Control waves and flow mapping separately.</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Flow Fluid Simulation</strong> makes use of a Velocity based <a href="https://github.com/matthias-research/pages/blob/master/publications/hfFluid.pdf">algorithm</a> where the fluid simulation calculates a velocity field based on the height of the fluid, which in turn is used to modify the height field to create waves.
+Due to the lower cost and simplicity of the fluid simulation multiple iterations can run per frame at the same cost as <strong>Flux Fluid Simulation</strong>, allowing for faster moving fluids while remaining stable.</p>
+<table>
+<thead>
+<tr>
+<th>Pros</th>
+<th>Cons</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lower performance cost.</td>
+<td>Reduces velocity on height fluids to remain stable.</td>
+</tr>
+<tr>
+<td>Lower VRAM usages.</td>
+<td>Lower quality velocity field.</td>
+</tr>
+<tr>
+<td>More control over fluid velocity .</td>
+<td>Sharper wave edges</td>
+</tr>
+<tr>
+<td>Slower moving fluids can have even lower cost.</td>
+<td>Less stability on fast moving fluids.</td>
+</tr>
+<tr>
+<td>Waves and velocity field are coupled making <a href="#flowmapping">Flow Mapping</a> and waves in sync.</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><img src="documentation~/images/fluidsimulation.png" alt="Fluid Simulation"></p>
+<ul>
+<li>
+<p><strong>Settings</strong> - a <a href="#flux-fluid-simulation-settings">Fluid Simulation Settings</a> asset that holds the settings to be used for this Fluid Simulation.</p>
+</li>
+<li>
+<p><strong>Dimension Mode</strong> - select the mode to be used when calculating/setting the dimension of the simulation
+Options:</p>
+<ul>
+<li><em>Bounds</em> - Allows the user to set custom bounds size which is used to calculate the <strong>world space cell size</strong> based on the <strong>dimension</strong> and <strong>Number Of Cells</strong>. Use this for square simulations to automatically calculate the correct world space cell size.</li>
+<li><em>CellSize</em> - Allows the user to set the size of each <strong>Number Of Cells</strong> cell to determine the size of dimension, use this method for none square simulations to automatically get the bounds</li>
+</ul>
+</li>
+<li>
+<p><strong>Dimension</strong> - is the size simulation in <em>world space</em>. <code>dimension.x is width(x)</code> <code>dimension.y is depth(z)</code>.</p>
+</li>
+<li>
+<p><strong>World Space Cell Size</strong> - the size of each cell of the fluid simulation's buffer (<strong>Number Of Cells</strong>)</p>
+</li>
+<li>
+<p><strong>Iterations</strong> - the number of internal iterations to perform in order to increase the stability of the simulation. Lower <strong>Cell Size Scale</strong> required more iterations. Higher iteration counts but increase the cost of the simulation.</p>
+</li>
+<li>
+<p><strong>Fluid Base Height</strong> - specifies a height that can be used to apply a height offset to the fluid. This can be used to reduce/remove clipping with tessellated terrains.</p>
+</li>
+<li>
+<p><strong>Initial Fluid Height</strong> - specifies the fluid height when the simulation starts. This is a <em>terrain space</em> height, meaning that any terrain lower than this height will have fluid up to this height and any terrain higher will have no fluid.</p>
+</li>
+<li>
+<p><strong>Initial Fluid Height Texture</strong> - is a texture mask of the fluid height when the simulation starts. This is a <em>terrain space</em> height, meaning that any terrain lower than this height will have fluid up to this height and any terrain higher will have no fluid. When combined with the <strong>Initial Fluid Height</strong> value the maximum for that pixel is taken.</p>
+</li>
+<li>
+<p><strong>Terrain type</strong> - specifies which type of terrain to use as the base ground to flow the fluid simulation over.
+Options:</p>
+<ul>
+<li><em>Unity Terrain</em> - use a <strong>Terrain</strong> assigned to the <strong>Unity Terrain</strong> field.</li>
+<li><em>Simple Terrain</em> - use a <a href="#simple-terrain">Simple Terrain</a> or a <a href="#terraform-terrain">Terraform Terrain</a> assigned to the <strong>Simple Terrain</strong> field.</li>
+<li><em>Heightmap</em> - use a <strong>Texture2D</strong> as a heightmap. This feature can be used if you are using a custom terrain system.</li>
+<li><em>MeshCollider</em> - use a <strong>MeshCollider</strong> assigned to the <strong>meshCollider</strong> field. This feature can be used if you want to use a mesh as the simulation's base ground.</li>
+</ul>
+</li>
+<li>
+<p><strong>Extension Layers</strong> - fluid simulation extension layers like foam, flow mapping, and terraforming so they are executed within this fluid simulation. Assign any extension fluid layer components that should run with this fluid simulation.</p>
+</li>
+</ul>
+<div style="page-break-after: always;"></div>
+<p><a name="flux-fluid-simulation-settings"></a></p>
+<h3 id="flux-fluid-simulation-settings">Flux Fluid Simulation Settings</h3>
+<p><a href="#flux-fluid-simulation-settings">Fluid Simulation Settings</a> are <em>Scriptable Object</em> assets that are assigned to a <a href="#fluid-simulation">Fluid Simulation</a>. It is an asset to make it easier to reuse and modify settings on multiple <a href="#fluid-simulation">Fluid Simulations</a>. To create a <a href="#flux-fluid-simulation-settings">Fluid Simulation Settings</a> asset click <em><code>Assets &gt; Create &gt; Fluid Frenzy &gt; Simulation Settings</code></em>.</p>
+<h4 id="update-mode">Update Mode</h4>
+<p><img src="documentation~/images/fluidsimulationsettings_slice_0_0.png" alt="Fluid Simulation Settings"></p>
+<ul>
+<li><strong>Run in Fixed Update</strong> - choose between simulating in <em>Update</em> or <em>Fixed Update</em>. It is recommended to run in <em>Fixed Update</em> for better stability, as the delta time will not fluctuate and the simulation will be in sync with Unity's physics. If your game is using a very high or low 'Time.fixedDeltaTime' value, it is advised to simulate in Update. The simulation will always run at a fixed timestep of 60hz to maintain stability, even if your framerate is higher or lower. This means that if you have a higher framerate, eventually there will be a frame where the simulation does not have to run. Conversely, with a lower framerate, the simulation will need to run multiple times per frame to catch up. This is because 2.5D Fluid simulations tend to become unstable with high timesteps.</li>
+</ul>
+<h4 id="wave-simulation-settings">Wave Simulation Settings</h4>
+<p><img src="documentation~/images/fluidsimulationsettings_slice_1_0.png" alt="Fluid Simulation Settings"></p>
+<p>These settings control the main part of the simulation, how fast fluids move down the terrain and around obstacles, how fast they dissolve and how high they get in certain regions.</p>
+<ul>
+<li><strong>Number Of Cells</strong> - controls the resolution of the simulation's grid(2D). It is recommended to use a power of 2 value like 512x512 or 1024x1024. The higher the value the more accurate the simulation is, but increase the cost(frame time and memory) of the simulation.</li>
+<li><strong>Cell Size</strong> - adjusts the size of each cell to control how fast the fluid flows, a smaller <strong>Cell Size</strong> means less fluid can exist in the cell resulting in faster flowing fluid.</li>
+<li><strong>Wave Damping</strong> - adjusts how fast the waves in the fluid simulation should dampen down to no waves.</li>
+<li><strong>Acceleration</strong> - adjusts the speed of the fluid. A higher value means the fluid will move faster.</li>
+<li><strong>Open Borders</strong> - determines whether to allow the fluid to leave the simulation. When disabled the fluid will bounce off the borders of the simulation and accumulate over time.</li>
+</ul>
+<p><sub>* Due to the 2.5D nature of the simulation each cell/pixel represents a world space size: <code>dimension / Number Of Cells</code>. This means scaling the number of cells up can cause the fluid to move slower in world space. The simulation tries to automatically scale as best as possible, but can only move so fast before becoming unstable. Therefore at some point making the <strong>Cell Size</strong> lower or <strong>Acceleration</strong> higher will have no effect, if you want your simulation to move faster you will have to reduce the <strong>Number Of Cells</strong>.</sub></p>
+<h4 id="rendering-settings">Rendering Settings</h4>
+<p><img src="documentation~/images/fluidsimulationsettings_slice_2_0.png" alt="Fluid Simulation Settings"></p>
+<ul>
+<li><strong>Clip Height</strong> - adjusts the height when a cell is treated as having now fluid. Any fluid cell's height below this value will be treated as no fluid. This is to help reduce clipping issues due to floating point impression.</li>
+</ul>
+<h4 id="cpugpu-readback">CPU&gt;GPU Readback</h4>
+<p><img src="documentation~/images/fluidsimulationsettings_slice_3_0.png" alt="Fluid Simulation Settings">
+The simulation fully runs on the GPU but in some cases, interaction with objects that live in the CPU is desired like floating objects. When enabling this the simulation data for height and velocity will be read back to the CPU asynchronously. The reason the simulation data is readback asynchronously is to prevent stalls and improve performance, this does mean that the CPU data is a few frames behind the GPU simulation.</p>
+<ul>
+<li>
+<p><strong>Readback Height &amp; Velocity</strong> - enable the readback of the height and velocity data of simulation which can be used for sampling the height and velocity data in C# to create effects like floating objects.</p>
+</li>
+<li>
+<p><strong>Readback Distance Field</strong> - enable the readback of the distance field to make the simulation generated a distance field of the fluid simulation data. This distance field can be used to find the nearest fluid simulation location. This is useful to handle audio by placing a audio source at the nearest fluid location.</p>
+</li>
+<li>
+<p><strong>Distance Field Downsample</strong> - downsample the distance field to a lower resolution to decrease the cost of generating the distance field. Increasing the number of downsamples will reduce the accuracy of distance field.</p>
+</li>
+<li>
+<p><strong>Distance Field Iterations</strong> - set the number of iterations to perform to generate the distance field. lowering this number will increase performance but reduce accuracy of the distance field. Larger the distance fields, require more iterations.</p>
+</li>
+<li>
+<p><strong>Time Slicing</strong> - to improve the performance further time slicing of the <em>readback</em> can be enabled. The selected value means how many <em>readbacks</em> will need to be done to get the full simulation back to the CPU. The higher this number, the less expensive the <em>readback</em> becomes but the longer it takes before the simulation is fully read back. Time slicing happens from top to bottom of the simulation, meaning the 100/N% in the height will be read back. Only one <em>readback</em> per simulation is performed at the same time so the next timeslice section will not start until the previous one is finished.</p>
+</li>
+</ul>
+<h4 id="velocity-field-settings">Velocity Field Settings</h4>
+<p>These settings control the behavior of the Velocity Field. The Velocity Field is a 2D texture used for effects like flow mapping, foam advection, erosion, and sediment advection of eroded materials. It is generated from inputs from outputs generated by the Wave Simulation.</p>
+<p><img src="documentation~/images/fluidsimulationsettings_slice_4_0.png" alt="Fluid Simulation Settings"></p>
+<ul>
+<li><strong>Velocity Texture Size</strong> - controls the resolution of the Velocity Field</li>
+<li><strong>Padding Percentage</strong> - the amount of padding borders the velocity flow map. This is used for tiled simulations which are currently disabled. It is recommended to keep this at 0 if you do not use tiling.</li>
+<li><strong>Velocity Scale</strong> - the amount of the simulation's velocity should be written to the velocity map texture. Higher values mean faster appearing acceleration and flowing fluids. The fluid simulation generated an outflow map for every frame. This outflow turned into a 2D velocity field. The <strong>Velocity Scale</strong> controls how much of this velocity is applied to the final velocity field texture.</li>
+<li><strong>Velocity Max</strong> - clamps the velocity field to a maximum amount.</li>
+<li><strong>Advection Scale</strong> - scales the distance the velocity <a href="https://en.wikipedia.org/wiki/Advection">advects</a>/moves itself and other maps like the <strong>Foam Layer</strong>. The larger this value is the further parts of the fluid simulation like foam, dynamic flow mapping and the velocity itself moves.</li>
+<li><strong>Additive Velocity</strong> - controls of the current calculated velocity should be added(<em>enabled</em>) to the previous velocity or overwritten(<em>disabled</em>).
+<ul>
+<li><strong>Enabled</strong>: Accumulates velocity the from the current frame onto the previous frame's velocity. This causes effects like swirls and pressure buildup to create foam.</li>
+<li><strong>Disable</strong>: The velocity field will contain the velocity calculate based on on the fluid's movement on that frame.</li>
+</ul>
+</li>
+<li><strong>Velocity Damping</strong> - scales down the velocity of each frame to slow down the velocity when no velocity gets added anymore. Higher values dampen the velocity faster.</li>
+<li><strong>Pressure</strong> - scales the compressibility of the fluid's velocity. This means it influences/pushes out to neighboring cells more the higher you set this value. Tweaking this value increases/decreases the size of swirls as well as the size of the pressure field when fluid flows into obstacles.</li>
+</ul>
+<h4 id="second-layer-settings">Second Layer Settings</h4>
+<p>A fluid second layer can be enabled within the <a href="#fluid-simulation">Fluid Simulation</a> to simulate an extra type of fluid. There is a slight decrease in performance and an increase in VRAM usage but it is more performant than adding a separate <a href="#fluid-simulation">Fluid Simulation</a>. By default, this is disabled except for the Terraform Simulation option where the second layer is used for lava. The settings for this are overrides for the settings of the main layer.</p>
+<p><img src="documentation~/images/fluidsimulationsettings_slice_5_0.png" alt="Fluid Simulation Settings"></p>
+<ul>
+<li><strong>Second Layer</strong> - enable or disable the second layer.</li>
+<li><strong>Cell Size</strong> - adjusts the second layer's size of each cell to control how fast the fluid flows, a smaller <strong>Cell Size</strong> means less fluid can exist in the cell resulting in faster flowing fluid.</li>
+<li><strong>Wave Damping</strong> - adjusts how fast the second layer's waves in the fluid simulation should dampen down to no waves.</li>
+<li><strong>Acceleration</strong> - adjusts the speed of the fluid's second layer. A higher value means the fluid will move faster.</li>
+<li><strong>Velocity Scale</strong> - the amount velocity of the FluxFluidSimulation's second layer should be written to the velocity map texture. Higher values mean faster appearing acceleration and flowing fluids. The fluid simulation generated an outflow map for every frame. This outflow turned into a 2D velocity field. The velocityScale controls how much of this velocity is applied to the final velocity field texture.</li>
+<li><strong>Use Custom Viscosity</strong> - Enables/Disables a custom viscosity control for the second layer to allow the fluid to flow slower on slopes as well as stack up to a height before flowing.</li>
+<li><strong>Viscosity</strong> - scales the speed of the second layer's fluid flow, the velocity generated in the velocity field will be the same, but the fluid will leave the cells at a slower rate. The higher the value the more viscous the fluid gets resulting in a slower flow.</li>
+<li><strong>Flow Height</strong> - indicates at which height the fluid second layer should start flowing on flatter surfaces. Fluids like lava have a height thickness to them as they flow, setting this value to a higher value will simulate that effect. There will always be some flow eventually if there is no more fluid left to stack up.</li>
+</ul>
+<div style="page-break-after: always;"></div>
+<p><a name="flow-fluid-simulation-settings"></a></p>
+<h3 id="flow-fluid-simulation-settings">Flow Fluid Simulation Settings</h3>
+<p><a href="#flow-fluid-simulation-settings">Fluid Simulation Settings</a> are <em>Scriptable Object</em> assets that are assigned to a <a href="#fluid-simulation">Fluid Simulation</a>. It is an asset to make it easier to reuse and modify settings on multiple <a href="#fluid-simulation">Fluid Simulations</a>. To create a <a href="#flow-fluid-simulation-settings">Fluid Simulation Settings</a> asset click <em><code>Assets &gt; Create &gt; Fluid Frenzy &gt; Simulation Settings</code></em>.</p>
+<h4 id="update-mode">Update Mode</h4>
+<p><img src="documentation~/images/flow_fluidsimulationsettings_slice_0_0.png" alt="Fluid Simulation Settings"></p>
+<ul>
+<li><strong>Run in Fixed Update</strong> - choose between simulating in <em>Update</em> or <em>Fixed Update</em>. It is recommended to run in <em>Fixed Update</em> for better stability, as the delta time will not fluctuate and the simulation will be in sync with Unity's physics. If your game is using a very high or low 'Time.fixedDeltaTime' value, it is advised to simulate in Update. The simulation will always run at a fixed timestep of 60hz to maintain stability, even if your framerate is higher or lower. This means that if you have a higher framerate, eventually there will be a frame where the simulation does not have to run. Conversely, with a lower framerate, the simulation will need to run multiple times per frame to catch up. This is because 2.5D Fluid simulations tend to become unstable with high timesteps.</li>
+</ul>
+<h4 id="wave-simulation-settings">Wave Simulation Settings</h4>
+<p><img src="documentation~/images/flow_fluidsimulationsettings_slice_1_0.png" alt="Fluid Simulation Settings"></p>
+<p>These settings control the main part of the simulation, how fast fluids move down the terrain and around obstacles, how fast they dissolve and how high they get in certain regions.</p>
+<ul>
+<li><strong>Number Of Cells</strong> - controls the resolution of the simulation's grid(2D). It is recommended to use a power of 2 value like 512x512 or 1024x1024. The higher the value the more accurate the simulation is, but increase the cost(frame time and memory) of the simulation.</li>
+<li><strong>Cell Size Scale</strong> - adjusts the size of each cell to control how fast the fluid flows, a smaller <strong>Cell Size Scale</strong> means less fluid can exist in the cell resulting in faster flowing fluid.</li>
+<li><strong>Wave Damping</strong> - adjusts how fast the waves in the fluid simulation should dampen down to no waves.</li>
+<li><strong>Acceleration</strong> - adjusts the speed of the fluid. A higher value means the fluid will move faster.</li>
+<li><strong>Acceleration Max</strong> - clamps the acceleration of the fluid to a maximum value. Limiting the acceleration helps create different fluid behavior and improves simulation stability by slowing down the fluid.</li>
+<li><strong>Velocity Max</strong> - clamps the velocity of the fluid to a maximum value. Limiting the velocity helps create different fluid behavior and improves simulation stability by slowing down the fluid.</li>
+<li><strong>Open Borders</strong> - determines whether to allow the fluid to leave the simulation. When disabled the fluid will bounce off the borders of the simulation and accumulate over time.</li>
+</ul>
+<p><sub>* Due to the 2.5D nature of the simulation each cell/pixel represents a world space size: <code>dimension / Number Of Cells</code>. This means scaling the number of cells up can cause the fluid to move slower in world space. The simulation tries to automatically scale as best as possible, but can only move so fast before becoming unstable. Therefore at some point making the <strong>Cell Size</strong> lower or <strong>Acceleration</strong> higher will have no effect, if you want your simulation to move faster you will have to reduce the <strong>Number Of Cells</strong>.</sub></p>
+<p><img src="documentation~/images/flow_fluidsimulationsettings_slice_2_0.png" alt="Fluid Simulation Settings"></p>
+<h4 id="overshooting-reduction">Overshooting Reduction</h4>
+<ul>
+<li><strong>Overshooting Reduction</strong> - overshooting reduction is a technique used in simulations to mitigate the amplification of wave edges that occur when waves transition from deeper to shallower fluids, preventing spike artifacts in the results. This can come at the cost of mass converservation.</li>
+<li><strong>Overshooting Edge</strong> - adjusts a threshold that determines the sensitivity to changes in wave height when a wave exits deep fluids and enters shallow fluids.</li>
+<li><strong>Overshooting Scale</strong> - adjusts a scaling factor that adjusts the magnitude of the correction applied to reduce overshooting at detected edges.</li>
+</ul>
+<h4 id="rendering-settings">Rendering Settings</h4>
+<p><img src="documentation~/images/flow_fluidsimulationsettings_slice_3_0.png" alt="Fluid Simulation Settings"></p>
+<ul>
+<li><strong>Clip Height</strong> - adjusts the height when a cell is treated as having now fluid. Any fluid cell's height below this value will be treated as no fluid. This is to help reduce clipping issues due to floating point impression.</li>
+</ul>
+<h4 id="cpugpu-readback">CPU&gt;GPU Readback</h4>
+<p><img src="documentation~/images/fluidsimulationsettings_slice_3_0.png" alt="Fluid Simulation Settings">
+The simulation fully runs on the GPU but in some cases, interaction with objects that live in the CPU is desired like floating objects. When enabling this the simulation data for height and velocity will be read back to the CPU asynchronously. The reason the simulation data is readback asynchronously is to prevent stalls and improve performance, this does mean that the CPU data is a few frames behind the GPU simulation.</p>
+<ul>
+<li>
+<p><strong>Readback Height &amp; Velocity</strong> - enable the readback of the height and velocity data of simulation which can be used for sampling the height and velocity data in C# to create effects like floating objects.</p>
+</li>
+<li>
+<p><strong>Readback Distance Field</strong> - enable the readback of the distance field to make the simulation generated a distance field of the fluid simulation data. This distance field can be used to find the nearest fluid simulation location. This is useful to handle audio by placing a audio source at the nearest fluid location.</p>
+</li>
+<li>
+<p><strong>Distance Field Downsample</strong> - downsample the distance field to a lower resolution to decrease the cost of generating the distance field. Increasing the number of downsamples will reduce the accuracy of distance field.</p>
+</li>
+<li>
+<p><strong>Distance Field Iterations</strong> - set the number of iterations to perform to generate the distance field. lowering this number will increase performance but reduce accuracy of the distance field. Larger the distance fields, require more iterations.</p>
+</li>
+<li>
+<p><strong>Time Slicing</strong> - to improve the performance further time slicing of the <em>readback</em> can be enabled. The selected value means how many <em>readbacks</em> will need to be done to get the full simulation back to the CPU. The higher this number, the less expensive the <em>readback</em> becomes but the longer it takes before the simulation is fully read back. Time slicing happens from top to bottom of the simulation, meaning the 100/N% in the height will be read back. Only one <em>readback</em> per simulation is performed at the same time so the next timeslice section will not start until the previous one is finished.</p>
+</li>
+</ul>
+<h4 id="evaporation-settings">Evaporation Settings</h4>
+<p><img src="documentation~/images/evaporation_settings.png" alt="Evaporation Settings"></p>
+<ul>
+<li><strong>Linear Evaporation</strong> - the amount of fluid removed from the fluid simulation each second. fluid -= linearEvaporation * dt.</li>
+<li><strong>Exponential Evaporation</strong>- the amount of fluid removed from the fluid simulation based on the amount currently there. Move fluid means a higher amount will be removed. fluid -= fluid * proportionalEvaporation * dt.</li>
+</ul>
+<h4 id="second-layer-settings">Second Layer Settings</h4>
+<p>A fluid second layer can be enabled within the <a href="#fluid-simulation">Fluid Simulation</a> to simulate an extra type of fluid. There is a slight decrease in performance and an increase in VRAM usage but it is more performant than adding a separate <a href="#fluid-simulation">Fluid Simulation</a>. By default, this is disabled except for the Terraform Simulation option where the second layer is used for lava. The settings for this are overrides for the settings of the main layer.</p>
+<p><img src="documentation~/images/flow_fluidsimulationsettings_slice_5_0.png" alt="Fluid Simulation Settings"></p>
+<ul>
+<li><strong>Second Layer</strong> - enable or disable the second layer.</li>
+<li><strong>Cell Size</strong> - scales the size of each cell to control how fast the fluid flows, a smaller <strong>Cell Size</strong> means less fluid can exist in the cell resulting in faster flowing fluid.</li>
+<li><strong>Wave Damping</strong> - controls how fast the waves and fluid should dampen down to no waves.</li>
+<li><strong>Acceleration</strong> - controls the speed of the fluid. A higher value means the fluid will move faster.</li>
+<li><strong>Acceleration Max</strong> - clamps the acceleration of the second fluid layer to a maximum value. Limiting the acceleration helps create different fluid behavior and improves simulation stability by slowing down the fluid.</li>
+<li><strong>Velocity Max</strong> - clamps the velocity of the second fluid layer fluid to a maximum value. Limiting the velocity helps create different fluid behavior and improves simulation stability by slowing down the fluid.</li>
+</ul>
+<hr>
+<p><a name="foam-layer"></a></p>
+<h3 id="foam-layer">Foam Layer</h3>
+<p><strong>Foam Layer</strong> is an extension layer that can be attached to the Fluid Simulation. It generates a foam map based on the current state of the simulation. There are several inputs from the <a href="#fluid-simulation">Fluid Simulation</a> that are used to generate this map (Pressure, Y Velocity, and Slope). The influence of each of these inputs can be controlled by the <a href="#foam-settings">Foam Layer Settings</a>.
+<em>Note: This component lives on a GameObject but also needs to be added to the <strong>Layers</strong> list of the <a href="#fluid-simulation">Fluid Simulation</a>.</em></p>
+<ul>
+<li><strong>Settings</strong> - a <a href="#foam-settings">Foam Layer Settings</a> asset which holds the settings to be used for this Foam Layer</li>
+</ul>
+<p><a name="foam-settings"></a></p>
+<h3 id="foam-layer-settings">Foam Layer Settings</h3>
+<p><strong>Foam Layer Settings</strong> are <em>Scriptable Object</em> assets that are assigned to a <a href="#foam-layer">Foam Layer</a>. It is an asset to make it easier to reuse and modify settings on multiple <a href="#foam-layer">Foam Layers</a>. To create a <strong>Foam Layer Settings</strong> asset click <em><code>Assets &gt; Create &gt; Fluid Frenzy &gt; Foam Layer Settings</code></em>.</p>
+<p><img src="documentation~/images/foamsettings.png" alt="Foam settings"></p>
+<h4 id="foam-render-settings">Foam Render Settings</h4>
+<ul>
+<li><strong>Foam Texture Size</strong> - is the size of the foam mask.</li>
+</ul>
+<h4 id="foam-decay-settings">Foam Decay Settings</h4>
+<ul>
+<li><strong>Exponential Decay Rate</strong> - adjusts the rate at which foam decays exponentially in each frame; higher foam levels result in faster decay.</li>
+<li><strong>Linear Decay Rate</strong> - adjusts the amount of foam to be subtracted from the wave foam mask in each frame.</li>
+</ul>
+<h4 id="foam-pressure-settings">Foam Pressure Settings</h4>
+<p><em>This feature is only available for the FluxFluidSimulation.</em></p>
+<ul>
+<li><strong>Pressure Foam</strong> - toggles the use of the FluxFluidSimulation pressure field as the input for generating foam.</li>
+<li><strong>Pressure Range</strong> - defines the minimum and maximum pressure values required for foam generation. Pressures below the minimum threshold will not contribute to the foam mask, while pressures exceeding the maximum threshold will add foam at the maximum level. Intermediate values are interpolated using <a href="https://en.wikipedia.org/wiki/Smoothstep">smoothstep</a>.</li>
+<li><strong>Pressure Increase</strong> - adjusts the amount of foam added in each frame when the pressure exceeds the minimum threshold for contributing to the foam mask.</li>
+</ul>
+<h4 id="foam-wave-settings">Foam Wave Settings</h4>
+<ul>
+<li><strong>Wave Foam</strong> - toggles the use of the FluidSimulation wave height and angle as the input for generating foam.</li>
+<li><strong>Angle Range</strong> - defines the minimum and maximum wave angles required for contribution to the foam mask. Angles below the minimum do not add foam, while angles above the maximum contribute the maximum foam value. Intermediate values are interpolated using <a href="https://en.wikipedia.org/wiki/Smoothstep">smoothstep</a>.</li>
+<li><strong>Angle Increase</strong> - adjusts the amount of foam added to the foam mask in each frame when the wave angle exceeds the minimum threshold for contribution.</li>
+<li><strong>Height Increase</strong> - adjusts the amount of foam added to the foam mask based on the vertical (Y) velocity of the wave.</li>
+</ul>
+<h4 id="shallow-foam-settings">Shallow Foam Settings</h4>
+<ul>
+<li><strong>Shallow Foam</strong> - toggles the option to apply foam based on the velocity/speed in specified shallow locations.</li>
+<li><strong>Amount</strong> - adjusts the amount of foam added to the foam mask in each frame when the velocity is within the velocity range and fluid depth.</li>
+<li><strong>Velocity Range</strong> - adjusts the range when there is enough velocity to apply foam and when to apply the maximum amount of foam. Velocity below the minimum threshold will not contribute to the foam mask, while veocity exceeding the maximum threshold will add foam at the maximum amount. Intermediate values are interpolated using <a href="https://en.wikipedia.org/wiki/Smoothstep">smoothstep</a>.</li>
+<li><strong>Depth</strong> - adjusts the depth of the fluid in which foam will be added, any fluid higher than this value will not add any foam.</li>
+</ul>
+<h3 id="turbulence-foam-settings">Turbulence Foam Settings</h3>
+<ul>
+<li><strong>Turbulence Foam</strong> - toggles the foam based on the velocity difference at a location.</li>
+<li><strong>Amount</strong> - adjusts the amount of foam to apply based on the difference/turbulence in the velocity field.</li>
+</ul>
+<hr>
+<p><a name="flowmapping"></a></p>
+<h3 id="fluid-flow-mapping">Fluid Flow Mapping</h3>
+<p><strong>Fluid Flow Mapping</strong> is an extension layer that enables and controls <a href="https://catlikecoding.com/unity/tutorials/flow/directional-flow/"><em>flow mapping</em></a> functionality in the simulation and rendering side of Fluid Frenzy. The layer generates the <em>flow map</em> procedurally using the flow of the fluid simulation. The rendering data is automatically passed to the material assigned to the <a href="#fluid-rendering-components">Fluid Renderer</a>. There are several settings to control the visuals of the flow mapping in the layer which can be set in the <a href="#flowmap-settings">Fluid Flow Mapping Settings</a> asset assigned to this layer.</p>
+<ul>
+<li><strong>Settings</strong> - a <a href="#flowmap-settings">Fluid Flow Mapping Settings</a> asset which holds the settings to be used for this Flow Mapping Layer</li>
+</ul>
+<p><a name="flowmap-settings"></a></p>
+<h3 id="fluid-flow-mapping-settings">Fluid Flow Mapping Settings</h3>
+<p><strong>Fluid Flow Mapping Settings</strong> are <em>Scriptable Object</em> assets that are assigned to a <a href="#fluid-flow-mapping">Fluid Flow Mapping</a>. It is an asset to make it easier to reuse and modify settings on multiple <a href="#fluid-flow-mapping">Fluid Flow Mappings</a>. To create a <strong>Flow Mapping Settings</strong> asset click <em><code>Assets &gt; Create &gt; Fluid Frenzy &gt; Flow Mapping Settings</code></em>.</p>
+<p><img src="documentation~/images/flowmappingsettings.png" alt="Flow mapping settings"></p>
+<ul>
+<li><strong>Flow Mapping Mode</strong> - choose the method for flow mapping.
+Options:
+<ul>
+<li><em>Off</em> - no flow mapping applied.</li>
+<li><em>Static</em> - flow mapping is performed directly in the shader by offsetting UV coordinates based on the velocity field.</li>
+<li><em>Dynamic</em> - flow mapping utilizes a separate buffer to calculate UV offsets. The UVs are advected in a manner similar to the velocity field and foam mask. In this mode, the offset is used to determine the velocity at the advected UV position, allowing for more intricate swirling effects. However, this can result in increased distortion over time.</li>
+</ul>
+</li>
+<li><strong>Flow Speed</strong> - adjusts the speed of the flow mapping, higher values mean faster flow, but also more distortion of the UV.</li>
+<li><strong>Flow Phase Speed</strong> - adjusts the rate at which UVs reset to their original position (0). Increasing this value reduces the distortion caused by fast-flowing fluids. To hide texture popping on reset the texture gets sampled multiple times and weighted depending on the cycle/phase of the flow mapping.</li>
+</ul>
+<hr>
+<p><a name="erosion-layer"></a></p>
+<h3 id="erosion-layer">Erosion Layer</h3>
+<p><strong>Erosion Layer</strong> is an extension layer that can be attached to the Fluid Simulation. It makes modifications to the terrain based on the current state of the simulation. Erosion strength depends on the settings, fluid height, and fluid velocity. The modifications made by this layer automatically get applied back to the <strong>SimpleTerrain/TerraformTerrain</strong> and <a href="#fluid-simulation">Fluid Simulation</a>.</p>
+<p>The erosion of terrains is simulated by using 2D textures. The higher the velocity in the velocity field, the more of the terrain is removed/eroded from the heightmap into a sediment map. This sediment map gets updated every frame by adding/removing terrain sediment and then advecting it through the map based on the velocity. The sediment in the sediment map will get deposited back to the terrain heightmap in slower-moving fluids.</p>
+<p><img src="documentation~/images/erosionlayer.png" alt="Erosion Layer"></p>
+<ul>
+<li><strong>Slippage</strong> - enables/disables erosion caused by slippage of materials. When enabled the top layer of the terrain smooths over time due to erosion.</li>
+<li><strong>Slope Angle</strong> - adjusts the angle at which the slippage should happen. Any terrain angle higher than this value will smooth due to slippage.</li>
+<li><strong>Slope Smoothness</strong> - adjusts how smooth the terrain becomes, higher values make the terrain smoother.</li>
+<li><strong>Hydraulic Erosion</strong> - enables/disables hydraulic erosion caused by fluids flowing over the top layer of the terrain. Faster-flowing fluids erode the terrain faster.</li>
+<li><strong>Max Sediment</strong> - adjusts the amount of sediment every cell in the sediment map can contain before the erosion stops in this area.</li>
+<li><strong>Sediment Dissolve Rate</strong> - adjusts the rate at which the terrain will erode. Higher values mean faster erosion, as long as there is room in the sediment map.</li>
+<li><strong>Sediment Deposit Rate</strong> - adjusts the rate sediment gets deposited back into the terrain when it settles due to slow velocity or when the maximum amount of sediment in the cell is reached.</li>
+<li><strong>Min Tilt Angle</strong> - adjusts the rate of hydraulic erosion on slopes. Steeper slopes have stronger hydraulic erosion. Changing the <strong>Min Tilt Angle</strong> causes flat surfaces to have erosion at higher rates.
+<ul>
+<li>0 means no erosion on flatter surfaces,</li>
+<li>1 is full erosion on flatter surfaces.</li>
+</ul>
+</li>
+<li><strong>Sediment Advection Speed</strong> - adjusts the advection speed of the sediment in the eroded sediment map. Higher values transport the sediment farther through the world before depositing.
+<em>Note: higher values transport sediment further, but this may cause sediment to be lost as the erosion simulation is not mass conserving. Sediment may reach areas where there is no fluid, or leave the simulation</em></li>
+</ul>
+<p><a name="terraform-layer"></a></p>
+<h3 id="terraform-layer">Terraform Layer</h3>
+<p>The <strong>Terraform Layer</strong> is an extension of the <a href="#erosion-layer">Erosion Layer</a> which allows 'god game-like' features to mix fluids into terrain rock, emit particles when fluids mix, and change terrain types using the <strong>Terrain Modifier</strong> by modifying the terrain heightmap and splatmap. The current support of this layer is the mixing of water and lava to create terrain, adding different terrain types by writing to the terrain heightmap and splatmap, and based on user input and the spawning of particles when fluids mix.</p>
+<p>Terraforming is done using 2D textures for modifications. When two fluids occupy the same sell they remove a certain amount from the fluid heightmap and place it into the <em>Modify textures</em>. The <em>Modify texture</em> then deposits the mixed fluids as terrain into the terrain heightmap and splatmap.</p>
+<p><img src="documentation~/images/terraformlayer.png" alt="Terraform Layer"></p>
+<ul>
+<li><strong>Fluid Mixing</strong> - enables/disables fluid mixing of multi-layered fluid simulations. When enabled two fluids occupying the same cell will start mixing together. In the case of this simulation mixing of water and lava occurs by turning the fluids into rocky terrain.</li>
+<li><strong>Mix Rate</strong> - adjusts the rate at which the fluids mix. Higher values mean faster mixing.</li>
+<li><strong>Mix Scale</strong> - adjusts the amount of terrain to be added when two fluids mix. You can use this value if you want to have more or less terrain added when fluids mix. <strong>Mix Scale</strong> 1 means for every unit of fluid being mixed, the same amount is added to the terrain. Any <strong>Mix Scale</strong> below 1 causes fewer units of terrain to be added, any <strong>Mix Scale</strong> higher than 1 causes more units of terrain to be added.</li>
+<li><strong>Deposit Rate</strong> - adjusts the rate at which terrain height from mixed fluids is added to the terrain heightmap.</li>
+<li><strong>Fluid Particles</strong> - defines the behavior and visual control of the particles that spawn when fluids mix. This can be used to spawn steam particles when lava and water touch. You can tweak the color, lifetime, and movement in these settings.</li>
+<li><strong>Emission Rate</strong> - sets the spawn rate of particles when fluids mix. A lower emission rate means more particles will be spawned more quickly.</li>
+</ul>
+<p><a name="particle-generator"></a></p>
+<h3 id="fluid-particle-generator">Fluid Particle Generator</h3>
+<p><sub><strong>This functionality is subject to future changes.</strong></sub></p>
+<p>The <strong>Fluid Particle Generator</strong> is a extension layer that uses data from the fluid simulation to generate particles. There are currently two types of particles,</p>
+<ol>
+<li><strong>Splash particles</strong> which are generated at high turbulence and braking waves. These particles inherit the fluid simulation's velocity at spawn and continue the select trajectory until their life time expires</li>
+<li><strong>Surface particles</strong> which are generated at high turbulence. These particles are spawned on top of the fluid and advect/move with the fluid simulation's velocity. They can be rendered to a offscreen buffer to be read in the water shader as a foam mask.</li>
+</ol>
+<h4 id="splash-particles">Splash Particles</h4>
+<p><img src="documentation~/images/fluidparticlegenerator_splash.png" alt="Splash Particles"></p>
+<ul>
+<li>
+<p><strong>Breaking Waves</strong> - emit splash particles when the fluid simulation meets the conditions for a breaking wave.</p>
+</li>
+<li>
+<p><strong>Steepness Threshold</strong> - the steepness of the wave's slope required to be to emit a particle</p>
+</li>
+<li>
+<p><strong>Rise Rate Threshold</strong> - the rising rate the wave requires to emit a particle.</p>
+</li>
+<li>
+<p><strong>Wave Length Threshold</strong> - the length a wave needs to be to a emit a particle.</p>
+</li>
+<li>
+<p><strong>Breaking Wave Grid Stagger</strong> - control the amount of frames between the update of each cell. A different cell will within a grid pattern will be selected each frame. This helps reduce the amount of particles being spawned each frame, requiring less particles while still analyzing the whole simulation.</p>
+</li>
+<li>
+<p><strong>Turbulence Splashes</strong> - emit splashes where the fluid is more turbulent (diverging neighbouring velocities).</p>
+</li>
+<li>
+<p><strong>Splash Turbulence Threshold</strong> - the amount of turbulence required before a splash particle spawns.</p>
+</li>
+<li>
+<p><strong>Turbulence Splash Grid Stagger</strong> - control the amount of frames between the update of each cell. A different cell will within a grid pattern will be selected each frame. This helps reduce the amount of particles being spawned each frame, requiring less particles while still analyzing the whole simulation.</p>
+</li>
+<li>
+<p><strong>Layer</strong> - the culling layer this particle system will be on, this can used for drawing the particles only to a specific camera.</p>
+</li>
+<li>
+<p><strong>Material</strong> - the material use when rendering the particles. This material requires the shader ProceduralParticle or ProceduralParticleUnlit.</p>
+</li>
+<li>
+<p><strong>Max Particles</strong> - The amount of particles to be allocated and can be active at one time. Increasing this number allows for more particles, but decreases performance.</p>
+</li>
+<li>
+<p><strong>Particle Properties</strong> - the properties of the emitted particles. Control the color, velocity, acceleration and life range of the particles.</p>
+</li>
+</ul>
+<h4 id="surface-particles">Surface Particles</h4>
+<p><img src="documentation~/images/fluidparticlegenerator_surface.png" alt="Surface Particles"></p>
+<ul>
+<li>
+<p><strong>Turbulence Surface</strong> - Emit particles in turbulent fluids, these particles are advected by the fluid simulation's velocity field.</p>
+</li>
+<li>
+<p><strong>Surface Turbulence Threshold</strong> - The amount of turbulence required before a surface particle spawns.</p>
+</li>
+<li>
+<p><strong>Surface Grid Stagger</strong> - Control the amount of frames between the update of each cell. A different cell will within a grid pattern will be selected each frame. This helps reduce the amount of particles being spawned each frame, requiring less particles while still analyzing the whole simulation.</p>
+</li>
+<li>
+<p><strong>Render Offscreen</strong> - Render the surface particles to a offscreen buffer to be in the Water shader when this is enabled on the material.</p>
+</li>
+<li>
+<p><strong>Layer</strong> - the culling layer this particle system will be on, this can used for drawing the particles only to a specific camera.</p>
+</li>
+<li>
+<p><strong>Material</strong> - the material use when rendering the particles. This material requires the shader ProceduralParticle or ProceduralParticleUnlit.</p>
+</li>
+<li>
+<p><strong>Max Particles</strong> - The amount of particles to be allocated and can be active at one time. Increasing this number allows for more particles, but decreases performance.</p>
+</li>
+<li>
+<p><strong>Particle Properties</strong> - the properties of the emitted particles. Control the color, velocity, acceleration and life range of the particles.</p>
+</li>
+</ul>
+<p><a name="fluid-rigidbody"></a></p>
+<h3 id="fluid-rigidbody">Fluid RigidBody</h3>
+<p><img src="documentation~/images/fluidrigidbody.png" alt="Fluid Rigid Body"></p>
+<p>The <strong>Fluid RigidBody</strong> component enables two-way physics interaction between a GameObject and a <code>FluidSimulation</code>. It allows the object's <code>Rigidbody</code> to be affected by fluid forces (like buoyancy and drag) and for the object itself to displace the fluid, creating splashes and wakes. This component makes use of compute shaders and therefore does not work in WebGL.</p>
+<p>This component requires a <code>Rigidbody</code> and a <code>Collider</code> (<code>MeshCollider</code>, <code>SphereCollider</code>, <code>BoxCollider</code>, or <code>CapsuleCollider</code>) to be present on the same GameObject.</p>
+<h4 id="global-physics-settings">Global Physics Settings</h4>
+<ul>
+<li>
+<p><strong>Fluid Density</strong> - A global multiplier to calibrate the fluid's density against your project's existing physics scale.</p>
+<p>If you find that objects with high <code>Rigidbody.mass</code> values (e.g., a vehicle with a mass of 1500) sink when they should be floating, it is likely because the default fluid density is too low for your project's scale.</p>
+<p>You should adjust <code>Fluid Density</code> to match the general magnitude of mass used by your game's Rigidbodies. A good starting point is to set this value to be similar to the mass of an average-sized object that you expect to float.</p>
+</li>
+</ul>
+<h4 id="solid-influence-solid---fluid">Solid Influence (Solid -&gt; Fluid)</h4>
+<p>This section controls how this object affects and displaces the fluid simulation.</p>
+<ul>
+<li>
+<p><strong>Apply Fluid Displacement</strong> - A toggle for the solid-to-fluid interaction. If enabled, this object will create splashes and wakes in the water.</p>
+</li>
+<li>
+<p><strong>Height Influence</strong> - Controls how strongly the object's volume displaces the water's height. Higher values create larger waves and splashes.</p>
+</li>
+<li>
+<p><strong>Velocity Influence</strong> - Controls how much of the object's velocity is transferred to the water. Higher values create stronger currents and wakes as the object moves.</p>
+</li>
+<li>
+<p><strong>Velocity Scale</strong> - An overall artistic multiplier for the object's &quot;splashiness.&quot; It scales the final height and velocity displacement forces, allowing you to easily exaggerate or dampen the effect.</p>
+</li>
+<li>
+<p><strong>Subdivision Area Threshold</strong> - (MeshColliders Only) The area threshold used to recursively subdivide the mesh for the displacement effect. Smaller values increase the triangle count, leading to more accurate and detailed splashes at a higher performance cost.</p>
+</li>
+</ul>
+<h4 id="fluid-response-fluid---solid">Fluid Response (Fluid -&gt; Solid)</h4>
+<p>This section controls how the fluid simulation applies forces to this object's <code>Rigidbody</code>.</p>
+<ul>
+<li>
+<p><strong>Enable Buoyancy &amp; Forces (applyFluidForcesToRigibody)</strong> - A toggle for the fluid-to-solid interaction. If enabled, the fluid will apply buoyancy, drag, and lift forces to this object.</p>
+</li>
+<li>
+<p><strong>Center of Mass Offset</strong> - The most important setting for controlling stability. By default, a Rigidbody is often &quot;top-heavy&quot; and can easily tip over in turns or rough water. This property allows you to manually lower the center of mass, making the object &quot;bottom-heavy&quot; and much more stable, similar to the keel on a real boat.
+Lower the Y-value to increase stability. A good starting point is between -0.5 and -2.0.</p>
+</li>
+<li>
+<p><strong>Drag Coefficient</strong> - Controls the resistance the object experiences when moving through the fluid. Higher values will make the object feel like it's moving through a thicker substance, like mud or honey.</p>
+</li>
+<li>
+<p><strong>Lift Coefficient</strong> - Controls the force generated perpendicular to the direction of fluid flow. This models how a surface can act like a hydrofoil (creating upward force) or a spoiler (creating downward force).</p>
+</li>
+<li>
+<p><strong>Effective Area Weight</strong> - Blends between using the full surface area (0) and only the area projected against the flow (1) for drag/lift calculations. A value of 1 makes the object's orientation highly sensitive to the flow direction.</p>
+</li>
+<li>
+<p><strong>Sampling Group Size</strong> - The size of the grid cells used to group the object's surface points for optimization. The fluid simulation is sampled only once per group, instead of once for every triangle or point. Smaller values increase the accuracy of the interaction at a potential performance cost, while larger values increase performance. A good starting value roughly matches the cell size of your fluid simulation.</p>
+</li>
+</ul>
+<h4 id="primitive-collider-settings">Primitive Collider Settings</h4>
+<p>These settings control the density of sample points generated for procedural colliders. They are only visible in the Inspector if the corresponding <code>Collider</code> component is attached to the GameObject.</p>
+<ul>
+<li>
+<p><strong>Sphere Sample Count</strong> - The total number of sample points to generate on the surface of a <code>SphereCollider</code>.</p>
+</li>
+<li>
+<p><strong>Box Face Sample Count</strong> - The number of sample points to generate along <em>each axis</em> of a <code>BoxCollider</code>'s face. A value of 8 will create an 8x8 grid of points on each of the 6 faces.</p>
+</li>
+<li>
+<p><strong>Capsule Sample Count</strong> - The total number of sample points to generate on the surface of a <code>CapsuleCollider</code>, distributed proportionally across its body and caps.</p>
+</li>
+</ul>
+<p><a name="fluid-rigidbody-lite"></a></p>
+<h3 id="fluid-rigidbody-lite">Fluid RigidBody Lite</h3>
+<p><strong>Fluid RigidBody Lite</strong> is a component that can be applied to a GameObject to interact with the fluid simulation. It supports physics features like buoyancy, advection and creating waves. To simulate these effects <strong>CPU Height Read</strong> needs to be enabled.</p>
+<p><img src="documentation~/images/fluidrigidbody_lite.png" alt="Fluid Rigidbody Lite"></p>
+<h4 id="waves">Waves</h4>
+<ul>
+<li><strong>Create Waves</strong> - enables the object to interact with the fluid simulation by creating waves in the direction the object is moving.</li>
+<li><strong>Wave Radius</strong> - adjusts the size of the wave.</li>
+<li><strong>Wave Strength</strong> - adjusts the height of the wave.</li>
+<li><strong>Wave Falloff</strong> - adjusts the falloff curve of the distance-based strength to fall off faster/slower when the distance from the center is greater. Use this to create sharper/flatter wave/vortex shapes. Higher values mean a faster falloff.</li>
+</ul>
+<h4 id="splashes">Splashes</h4>
+<ul>
+<li><strong>Create Splashes</strong> - enables the object to interact with the fluid simulation by creating splashes when falling into the fluid.</li>
+<li><strong>Splash Force</strong> - adjusts the force applied to the fluid simulation when the object lands in the fluid. Faster falling objects create bigger splashes.</li>
+<li><strong>Splash Radius</strong> - adjusts the size of the splash.</li>
+<li><strong>Splash Time</strong> - adjusts the time of the splash force being applied while surface contact is being made.</li>
+<li><strong>Splash Particles</strong> - a list of ParticleSystems and overrides that will be spawned when the rigid body makes contacts with the fluid.
+<ul>
+<li><strong>System</strong> - <a href="https://docs.unity3d.com/ScriptReference/ParticleSystem.html">ParticleSystem</a> to be emitted when the <a href="https://docs.unity3d.com/6000.1/Documentation/Manual/class-Rigidbody.html">Rigidbody</a> hits the fluid.</li>
+<li><strong>Override Splash Particles</strong> - Determines if the particle system's start velocity and emission are to be overwritten based on the Rigidbody's impact speed with the fluid.</li>
+<li><strong>Splash Emission Rate</strong> - Particle system emission rate when the rigidbody hits the fluid.</li>
+<li><strong>Splash Particle Speed Scale</strong> - Adjusts the start speed of the particles.</li>
+</ul>
+</li>
+</ul>
+<h4 id="physics">Physics</h4>
+<ul>
+<li><strong>Advection Speed</strong> - adjusts the influence the fluid simulation's velocity field has on the object. Higher values will move the object through the fluid at faster speeds.</li>
+<li><strong>Drag</strong> - adjusts the amount of linear drag that is applied when the object is in contact with the fluid.</li>
+<li><strong>Angular Drag</strong> - adjusts the amount of angular/rotational drag that is applied when the object is in contact with the fluid.</li>
+<li><strong>Buoyancy</strong> - adjusts the buoyancy of the object. Higher values will make the object pushed up by the fluid more, causing it to float. Lower values will make objects float less, or even sink.</li>
+</ul>
+<p><a name="fluid-simulation-obstacle"></a></p>
+<h3 id="fluid-simulation-obstacle">Fluid Simulation Obstacle</h3>
+<p><strong>Fluid Simulation Obstacle</strong> is a component that can be added to any object to draw a <strong>Renderer</strong> or a procedural shape into the fluid simulation's heightmap automatically
+The fluid will flow around or over this obstacle but cannot flow under it so it is advised to use this on those that are mainly round and do not create a convex shape with the terrain.</p>
+<p><img src="documentation~/images/fluidsimulationobstacle.png" alt="alt text"></p>
+<ul>
+<li><strong>Mode</strong> - select the rendering mode to use for this obstacles
+Options:
+<ul>
+<li><em>Renderer</em> - automatically grab the attached <em>Renderer</em> component from the gameobject.</li>
+<li><em>Shape</em> - render a procedural shape based on the chosen size.</li>
+</ul>
+</li>
+<li><strong>Shape</strong> - the shape of the procedural object.</li>
+<li><strong>Radius</strong> - the radius of the sphere/cylinder.</li>
+<li><strong>Length</strong> - the length of the cylinder.</li>
+<li><strong>Size</strong> - the size of the box.</li>
+</ul>
+<p><a name="fluid-simulation-event"></a></p>
+<h3 id="fluid-event-trigger">Fluid Event Trigger</h3>
+<p><strong>FluidEventTrigger</strong> is a component that can be used to see if and when a object is in a region with fluid The most dominant/highest fluid will be reported.</p>
+<p><img src="documentation~/images/fluid_trigger_event.png" alt="alt text"></p>
+<ul>
+<li><strong>onFluidEnter</strong> - the event that will be triggered when fluid enters the trigger.</li>
+<li><strong>onFluidExit</strong> - the event that will be triggered when fluid has left the trigger.</li>
+<li><strong>fluidLayer</strong> - the current fluid layer at the location of this trigger.</li>
+<li><strong>fluidHeight</strong> - the height of the fluid at the location of this trigger.</li>
+<li><strong>isInFluid</strong> - is the trigger in fluid or not.</li>
+</ul>
+<p>Adding the following functions to a script allows the them to be registered to the <strong>OnFluidEnter</strong> and <strong>OnFluidExit</strong> event as shown in the image above.</p>
+<pre class="hljs"><code><div><span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">OnFluidEnter</span>(<span class="hljs-params">FluidFrenzy.FluidEventTrigger evt</span>)</span>
+{
+    Debug.LogFormat(<span class="hljs-string">"Fluid Layer {0} entered trigger {1} "</span>, evt.name, evt.fluidLayer);
+}
+<span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">OnFluidExit</span>(<span class="hljs-params">FluidFrenzy.FluidEventTrigger evt</span>)</span>
+{
+    Debug.LogFormat(<span class="hljs-string">"Fluid Layer {0} exit trigger {1} "</span>, evt.name, evt.fluidLayer);
+}
+</div></code></pre>
+<hr>
+<div style="page-break-after: always;"></div>
+<p><a name="fluid-rendering-components"></a></p>
+<h2 id="6-fluid-rendering-components">6. Fluid Rendering Components</h2>
+<p>The <strong>FluidRenderer</strong> component is responsible for rendering the Fluid Simulation. This component is in charge of creating and rendering the necessary meshes and materials needed for displaying the assigned Fluid Simulation. Users can customize the <strong>FluidRenderer</strong> component to create their own rendering effects, similar to <strong>WaterSurface</strong> and <strong>LavaSurface</strong> renderers.</p>
+<ul>
+<li>
+<p><strong>Render Mode</strong> - The method used for rendering the surface.</p>
+<ul>
+<li>
+<p><strong>MeshRenderer</strong>: Uses GameObjects with <a href="https://docs.unity3d.com/ScriptReference/MeshRenderer.html">MeshRenderer</a> components to draw the surface. The surface is a evenly distributed fixed size grid. The grid can be split up into multiple blocks/objects for better culling. GPU instancing is supported when enabled on the assigned material.</p>
+</li>
+<li>
+<p><strong>DrawMesh</strong>: Uses <a href="https://docs.unity3d.com/ScriptReference/Graphics.RenderMesh.html">Graphics.RenderMesh</a> or <a href="https://docs.unity3d.com/ScriptReference/Graphics.RenderMeshInstanced.html">Graphics.RenderMeshInstanced</a> to render a height field to each camera, it has the same functionality as the MeshRenderer method except it doesn't create any GameObjects and it is rendered manually and can therefore support GPU Instancing on the water shader.</p>
+</li>
+<li>
+<p><strong>GPULOD</strong>: Draws the surface using a fully <a href="https://www.researchgate.net/publication/331761994_Quadtrees_on_the_GPU">GPU-Accelerated distance based LOD system</a> for maximum performance. The surfaces will be drawn with higher detail up close, and lower detail in the distance.</p>
+</li>
+<li>
+<p><strong>HDRP Water System</strong>: Use the <a href="https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@14.0/manual/WaterSystem-use.html">HDRP Water System</a> by combining the <strong>Fluid Simulation</strong> with the input for the water system. More information can be found <a href="#hdrp-water-system">here</a>.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Mesh Resolution</strong> - the amount of vertices the mesh is in each axis. It is best to match <strong>Fluid Simulation Settings -</strong> <strong>Number of Cells</strong>.</p>
+</li>
+<li>
+<p><strong>Mesh Blocks</strong> - the amount of blocks the rendering mesh is to be subdivided in to improve GPU performance by culling parts of the renderer.</p>
+</li>
+<li>
+<p><strong>LOD Resolution</strong> - The resolution of each LOD mesh in the terrain.</p>
+</li>
+<li>
+<p><strong>Traverse Iterations</strong> - The number of iterations the GPULOD Quadtree will run when traversing the Quadtree. Higher iterations resolve the quality of the surface faster, but reduces performance.</p>
+</li>
+<li>
+<p><strong>LOD Levels</strong> - The minimum and maximum LOD levels that can be selected.</p>
+</li>
+<li>
+<p><strong>Fluid Material</strong> - is the material the fluid simulation will be rendered with.</p>
+</li>
+<li>
+<p><strong>Simulation</strong> - is the simulation to be rendered.</p>
+</li>
+<li>
+<p><strong>Flow Mapping</strong> - the <strong>Flow Mapping Layer</strong> component whose rendering data will be used to apply flow mapping to the material.</p>
+</li>
+</ul>
+<hr>
+<p><a name="water"></a></p>
+<h3 id="water">Water</h3>
+<p><a name="water-surface"></a></p>
+<h4 id="water-surface">Water Surface</h4>
+<p><img src="documentation~/images/watersurface.png" alt="Water Surface"></p>
+<p><a href="#water-surface">Water Surface</a> is an extension of the <a href="#fluid-rendering-components">FluidRenderer</a> component that specifically deals with rendering water-related elements of the fluid simulation, such as foam. It accomplishes this by assigning the currently active rendering layers to its assigned material.</p>
+<ul>
+<li><strong>Foam Layer</strong> - assign a <a href="#foam-layer">Foam Layer</a> component whose foam mask to apply for foam rendering effects on the water material.</li>
+</ul>
+<div style="page-break-after: always;"></div>
+<p><a name="water-shader"></a></p>
+<h4 id="water-shader">Water Shader</h4>
+<p><strong>FluidFrenzy/Water</strong> is the shader that is applied to the materials on the <a href="#water-surface">Water Surface</a> <strong>Fluid Material</strong> field.
+There are a lot of material properties available for tweaking to create beautiful-looking water.</p>
+<h5 id="lighting">Lighting</h5>
+<p>Lighting effect rendering properties</p>
+<p><img src="documentation~/images/watershader_slice_0_0.png" alt="Water Shader"></p>
+<ul>
+<li><strong>Specular Intensity</strong> - increase/decrease the specular light brightness of the main directional light.</li>
+<li><strong>Shadows</strong> - enables/disables if the water receives shadows.</li>
+</ul>
+<h5 id="reflection">Reflection</h5>
+<p>Water's reflection rendering properties.</p>
+<p><img src="documentation~/images/watershader_slice_1_0.png" alt="Water Shader"></p>
+<ul>
+<li><strong>Reflectivity Offset</strong> - offset the reflectiveness of the water surface. Use this if the water should be reflective even when at sharp angles.</li>
+<li><strong>Planar Reflection</strong> - enables/disables if the water should use planar reflections or just reflection probes.</li>
+<li><strong>Distortion</strong> - scales the distortion applied to the planar reflections.</li>
+</ul>
+<h5 id="absorption">Absorption</h5>
+<p>Depth-based control of the water's color and refraction rendering properties.</p>
+<p><img src="documentation~/images/watershader_slice_2_0.png" alt="Water Shader"></p>
+<ul>
+<li><strong>Color</strong>
+<ul>
+<li><em>RGB</em> - is the color of the water at the maximum depth.</li>
+<li><em>Alpha</em> - is the base transparency of the water. Any value below 255 will make your water always transparent regardless of depth.</li>
+</ul>
+</li>
+<li><strong>Depth Transparency</strong> - scales how transparent the water is based on the depth. Lower values make the water more transparent.</li>
+<li><strong>Refraction Mode</strong> -
+<ul>
+<li><em>Screenspace Tint:</em> uses screenspace refraction by using GrabPass to sample what is behind the water, using this allows you to use distortion. The water color is interpolated from clear to the selected color depending on the depth. Use this feature if you want a single color</li>
+<li><em>Screenspace Absorb:</em> uses screenspace refraction by using GrabPass to sample what is behind the water, using this allows you to use distortion. The water color used to multiply the scene color. Use this feature if you want the color gradient to change from blue to clear with different tings like green in between, depending on the depth, similar how the water at a beach tropical beach behaves.
+<em>URP</em>: Requires rendering features to be enabled as described <a href="#setup-urp">here</a>.</li>
+<li><em>Alpha:</em> uses alpha blending to simulate water transparency.</li>
+<li><em>Opaque:</em> water is rendered as solid.</li>
+</ul>
+</li>
+<li><strong>Distortion</strong> - scales the distortion of the screenspace refraction when enabled.</li>
+</ul>
+<h5 id="subsurface-scattering">Subsurface scattering</h5>
+<p>Subsurface scattering rendering effect properties</p>
+<p><img src="documentation~/images/watershader_slice_3_0.png" alt="Water Shader"></p>
+<ul>
+<li><strong>Color</strong> - the color the water will become when a condition for subsurface scattering is met.</li>
+<li><strong>Intensity</strong> - scales the base intensity of the subsurface scattering.</li>
+<li><strong>Light Contribution</strong> - scales the contribution of subsurface scattering when the water is facing away from the light.</li>
+<li><strong>View Contribution</strong> - scales the contribution of subsurface scattering when the water is facing toward the observer.</li>
+<li><strong>Foam Contribution</strong> - scales the contribution of subsurface scattering when there is foam in the water.</li>
+<li><strong>Ambient</strong> - scales the base contribution that can be used to always have some subsurface scattering no matter the contribution of the previous parameters.</li>
+</ul>
+<h5 id="waves">Waves</h5>
+<p>Render quality improvements by applying detail waves using normal mapping and displacement mapping.</p>
+<p><img src="documentation~/images/watershader_slice_4_0.png" alt="Water Shader"></p>
+<ul>
+<li><strong>Normal map</strong> - texture, strength, and tiling options to apply extra detail normals to the water surface.</li>
+<li><strong>Vertex Displacement</strong> - applies small displacement waves to the vertices based on the velocity within the velocity field of the fluid simulation.
+<ul>
+<li><em>Tiling</em> - scales the amount of displacement waves.</li>
+<li><em>Wave Amplitude</em> - scales the height of the displacement waves.</li>
+<li><em>Wave Speed</em> - scales the movement speed of the displacement waves.</li>
+<li><em>Wave Length</em> - scales the size/distance between the displacement waves.</li>
+<li><em>Wave Steepness</em> - scales the sharpness/smoothness of the displacement waves.</li>
+<li><em>Phase Speed</em> - scales how fast the waves move up and down.</li>
+</ul>
+</li>
+</ul>
+<h5 id="foam">Foam</h5>
+<p>Foam rendering effect properties.</p>
+<p><img src="documentation~/images/watershader_slice_5_0.png" alt="Water Shader"></p>
+<ul>
+<li><strong>Screenspace Particles</strong> - enable the use of the <a href="#particle-generator">Offscreen Rendered particles</a> as a foam mask.</li>
+<li><strong>Foam Mode</strong> - select the mode the <strong>Foam Map</strong> foam map is used for rendering.
+<ul>
+<li><em>Albedo:</em> - use the <strong>Foam Map</strong> and the selected color directly as the albedo color. This method gives soft foam.</li>
+<li><em>Clip:</em> - use the <strong>Foam Map's</strong> red channel and selected color's alpha channel as a clip value, any value in the <strong>Foam Layers</strong> that is lower than this clip value will not be drawn. The color from the color picker is used as the color of the foam. This method gives foam with hard edges.</li>
+<li><em>Mask:</em> - use the <strong>Foam Map's</strong> RGB channels as a extra mask to be applied to the <strong>Foam Layer Mask</strong>. Any values between 0 and 0.334 will use the blue channel as a mask, 0.334 and 0.667 will use the green channel as a mask, and 0.667 and 1 will use the red channel as a mask. This mask is then used to blend the foam color onto the water. Use this if you want variation in foam intensity.</li>
+</ul>
+</li>
+<li><strong>Foam Map</strong> - a texture(RGB) multiplied by the color picker(RGB) is used as the diffuse color of the foam. The texture(A)  multiplied by the color picker(A) is used as a mask on where to apply the foam.</li>
+<li><strong>Foam Normal Map</strong> - a texture used to add detail to the PBR lighting of the foam.</li>
+<li><strong>Tiling</strong> - tiles the <strong>Foam Albedo</strong> and <strong>Foam Normal Map</strong> textures.</li>
+<li><strong>Offset</strong> - offsets the <strong>Foam Albedo</strong> and <strong>Foam Normal Map</strong> textures.</li>
+<li><strong>Foam Visibility Range</strong> - sets the minimum and maximum values when the foam becomes visible and reaches its maximum strength. The visibility of the foam is determined by the Foam Layer mask multiplied by the Foam Albedo Alpha. Any values below the minimum result in no foam, while values above the maximum apply the full amount of foam. Interpolation between the minimum and maximum values is done using <a href="https://en.wikipedia.org/wiki/Smoothstep">smoothstep</a>.</li>
+</ul>
+<h5 id="rendering">Rendering</h5>
+<p>General rendering settings.</p>
+<p><img src="documentation~/images/watershader_slice_6_0.png" alt="Water Shader"></p>
+<ul>
+<li><strong>Layer</strong> - which layer from the Fluid Simulation to use.</li>
+<li><strong>Render Queue</strong> - the rendering order of the material.</li>
+</ul>
+<p><a name="water-planar-reflections"></a></p>
+<h4 id="planar-reflections">Planar Reflections</h4>
+<p>The PlanarReflections component can be added to the water to enhance the rendering quality by adding reflections. This is achieved by rendering the scene again flipped around the water plane.
+The PlanarReflections script reads the height of the fluid simulation to try and match the height as best as possible and smooths out the height to prevent quick jittering changes due to small waves.</p>
+<p><img src="documentation~/images/planar_reflections.png" alt="planar_reflections"></p>
+<p>The following settings can be configured to setup the Planar reflections:</p>
+<ul>
+<li><strong>Culling Mask</strong> - which layers the planar reflections render</li>
+<li><strong>Clear Flags</strong> - what to display in empty areas of the planar reflection's view.</li>
+<li><strong>Resolution</strong> - the quality of the planar reflections</li>
+<li><strong>Clip Plane</strong> - a offset to apply to the sampled simulation's height.</li>
+<li><strong>Height Sample Transform</strong> - override the location to use for sampling the height of the simulation.</li>
+<li><strong>Smooth Position</strong> - smooths the sampling height and position over multiple frames to prevent planar reflections jittering as the fluid simulation updates.</li>
+</ul>
+<hr>
+<div style="page-break-after: always;"></div>
+<p><a name="lava"></a></p>
+<h3 id="lava">Lava</h3>
+<p><a name="lava-surface"></a></p>
+<h4 id="lava-surface">Lava Surface</h4>
+<p><strong>LavaSurface</strong> is an extension of the <a href="#fluid-rendering-components">FluidRenderer</a> component. It is modified to allow the generation of a custom heat LUT through its gradient field. This LUT is assigned to the Lava material to determine the emissive color of lava based on factors like the velocity of the lava.</p>
+<p><img src="documentation~/images/lavasurface.png" alt="Lava Surface"></p>
+<ul>
+<li><strong>Generate Heat LUT</strong> - when enabled the <strong>Heat Gradient</strong> configured will override the <em>Heat LUT</em> applied to the <strong>Fluid Material</strong> with a <em>procedurally generated texture</em>.</li>
+<li><strong>Heat Gradient</strong> - The gradient that will be used to generate a LUT for sampling the heat of the lava. Cold Lava(Left), Hot Lava(Right).</li>
+</ul>
+<p><a name="lava-shader"></a></p>
+<h4 id="lava-shader">Lava Shader</h4>
+<p><strong>FluidFrenzy/Lava</strong> is the shader that is applied to the materials on the <a href="#lava-surface">Lava Surface</a> <strong>Fluid Material</strong> field. The <em>heat</em> of the lava is the length of the velocity vector in the velocity field.</p>
+<p><img src="documentation~/images/lavashader.png" alt="Lava Shader"></p>
+<ul>
+<li><strong>Heat LUT</strong> - is a gradient texture used to determine the color of the lava emission based on the <em>heat</em> of the lava.</li>
+<li><strong>Heat LUT Scale</strong> - is a scale applied to the <em>heat</em> when sampling the <strong>Heat LUT</strong> gradient.</li>
+<li><strong>Albedo</strong> - is the albedo texture of the lava. This is what cold lava will look like.</li>
+<li><strong>Smoothness Scale</strong> - is the PBR smoothness of the cold lava surface.</li>
+<li><strong>Normal Map</strong> - this is the normal map for more detailed lighting applied to the cold lava surface.</li>
+<li><strong>Emission Map</strong> - is a texture used for the emission color of the lava. The sample of this texture is multiplied by the <em>heat</em>.</li>
+<li><strong>Emission</strong> - is the intensity of the <strong>Heat LUT</strong> sampled based on the <strong>Emission Map</strong> and <em>heat</em>.</li>
+<li><strong>Noise</strong> - a texture used to eliminate tiling from the lava textures.</li>
+</ul>
+<hr>
+<p><a name="particle-shaders"></a></p>
+<h3 id="particles">Particles</h3>
+<p>The particles in <strong>Fluid Frenzy</strong> are completely GPU accelerated and therefore require a custom shader to be rendered. Currently there is the selection of two shaders <em>ProceduralParticle</em> and <em>ProceduralParticleUnlit</em>. Both shaders will render the particles as billboards, however the Unlit version will not do any lighting and is therefore cheaper to render.</p>
+<p><img src="documentation~/images/particle_shader.png" alt="Particle Shader"></p>
+<ul>
+<li><strong>Color</strong> - is the albedo color and transparency of the particle.</li>
+<li><strong>Normal Map</strong> - can be used to add extra lighting details to the <em>ProceduralParticle</em> shader.</li>
+<li><strong>Metallic</strong> - the metalness of the material.</li>
+<li><strong>Smoothness</strong> - the smoothness of the material.</li>
+<li><strong>Blend Mode</strong> - select which <a href="https://en.wikipedia.org/wiki/Blend_modes">blend mode</a> to use for the particles.</li>
+<li><strong>Alpha Threshold</strong> - alpha below this value will be clipped.</li>
+<li><strong>Billboard Mode</strong> - select which method to use for rendering the particle billboard.
+<ul>
+<li><em>Camera:</em> the billboard and world normal will face in the direction of the camera.</li>
+<li><em>Camera Normal Up:</em> the billboard will face the camera and the normal will face in in the world space up direction. This can be useful to have more uniform lighting from every direction.</li>
+<li><em>Up:</em> the billboard and normal will both face in the world space up direction.</li>
+<li><em>Normal:</em> not yet implemented.</li>
+</ul>
+</li>
+</ul>
+<p><a name="shadow-grabber"></a></p>
+<h3 id="shadows">Shadows</h3>
+<p>Both the Water and Lava is rendered after any opaque layers to allow for refraction and to prevent sorting issues. This means that in the Built-in Render pipeline shadows are not automatically sampled due to the transparent nature of the rendering. In order to solve this the user can add he <strong>ShadowGrabber</strong> component to the <strong>Main Directional Light</strong> in the scene. This will assign the shadow buffer to global shader property so that the Water and Lava shader can read it. In order for a material to read it the Shadows property on the Material needs to be set to either <em>Hard</em> or <em>Soft</em>.</p>
+<p><a name="hdrp-water-system"></a></p>
+<h3 id="hdrp-water-system">HDRP Water System</h3>
+<p>Fluid Frenzy has the ability to apply the Fluid Simulation's data to the <a href="https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@14.0/manual/WaterSystem-use.html">HDRP Water System</a>. This allows the user to enhance their HDRP scene without sacrificing the quality HDRP provides.</p>
+<p>To support this the user will have to enable decal support in their HDRP Quality settings:
+<img src="documentation~/images/hdrp_settings_decal.png" alt="alt text"></p>
+<p>The displacement and flowmapping of the Fluid Simulation is applied using the <a href="https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@17.1/manual/water-deform-a-water-surface.html">Water Decal</a> system, which is automatically created when setting the <a href="#water-surface">Water Surface</a> to the <strong>HDRP Water System</strong> mode.
+The Water Decal system uses signed normalized render buffers to apply the displacement, which requires a amplitude to be applied to the decal. This amplitude is the maximum height the simulation will be able to displace the water surface.</p>
+<p><img src="documentation~/images/hdrp_watersurface_settings.png" alt="alt text"></p>
+<ul>
+<li><strong>Target Water Surface</strong> - defines the HDRP Water System to which the simulation is to be applied.</li>
+<li><strong>Amplitude</strong> - is the maximum amplitude of the Fluid Simulation used to encode/decode the height to/from 0-1 range.</li>
+<li><strong>Large Current</strong> - is the weight that the Fluid Simulation's velocity should be applied to the Large Current waves of the HDRP Water System.</li>
+<li><strong>Ripples</strong> - is the weight that the Fluid Simulation's velocity should be applied to the Rupples of the HDRP Water System.</li>
+</ul>
+<hr>
+<p><a name="terrain"></a></p>
+<h2 id="7-terrain">7. Terrain</h2>
+<p>Fluid Frenzy has the capability to render terrain height maps using a custom terrain system.
+Currently features for terrains are limited but consists of the following:</p>
+<ol>
+<li>LOD</li>
+<li>Splatmapping</li>
+<li>Terraforming</li>
+<li>Collision</li>
+</ol>
+<p><a name="simple-terrain"></a></p>
+<h4 id="simple-terrain">Simple Terrain</h4>
+<p><strong>Simple Terrain</strong> is a terrain rendering component for fluid simulations that makes use of the <a href="#erosion-layer">Erosion Layer</a>. When the <a href="#erosion-layer">Erosion Layer</a> makes modifications to the terrain height it is applied directly to the <strong>Simple Terrain</strong> in realtime.</p>
+<p><img src="documentation~/images/simpleterrain.png" alt="Simple Terrain"></p>
+<h5 id="mesh-rendering"><strong>Mesh Rendering</strong></h5>
+<ul>
+<li>
+<p><strong>Rendering Mode</strong> - The method used for rendering the surface.</p>
+<ul>
+<li>
+<p><strong>MeshRenderer</strong>: Uses GameObjects with <a href="https://docs.unity3d.com/ScriptReference/MeshRenderer.html">MeshRenderer</a> components to draw the surface. The surface is a evenly distributed fixed size grid. The grid can be split up into multiple blocks/objects for better culling. GPU instancing is supported when enabled on the assigned material.</p>
+</li>
+<li>
+<p><strong>DrawMesh</strong>: Uses <a href="https://docs.unity3d.com/ScriptReference/Graphics.RenderMesh.html">Graphics.RenderMesh</a> or <a href="https://docs.unity3d.com/ScriptReference/Graphics.RenderMeshInstanced.html">Graphics.RenderMeshInstanced</a> to render a height field to each camera, it has the same functionality as the MeshRenderer method except it doesn't create any GameObjects and it is rendered manually and can therefore support GPU Instancing on the water shader.</p>
+</li>
+<li>
+<p><strong>GPULOD</strong>: Draws the surface using a fully <a href="https://www.researchgate.net/publication/331761994_Quadtrees_on_the_GPU">GPU-Accelerated distance based LOD system</a> for maximum performance. The surfaces will be drawn with higher detail up close, and lower detail in the distance.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Mesh Resolution</strong> - the amount of vertices the mesh is in each axis. It is best to match <strong>Fluid Simulation Settings -</strong> <strong>Number of Cells</strong>.</p>
+</li>
+<li>
+<p><strong>Mesh Blocks</strong> - the amount of blocks the rendering mesh is to be subdivided in to improve GPU performance by culling parts of the renderer.</p>
+</li>
+<li>
+<p><strong>LOD Resolution</strong> - The resolution of each LOD mesh in the terrain.</p>
+</li>
+<li>
+<p><strong>Traverse Iterations</strong> - The number of iterations the GPULOD Quadtree will run when traversing the Quadtree. Higher iterations resolve the quality of the surface faster, but reduces performance.</p>
+</li>
+<li>
+<p><strong>LOD Levels</strong> - The minimum and maximum LOD levels that can be selected.</p>
+</li>
+<li>
+<p><strong>Dimension</strong> - determines the width and height of the terrain.</p>
+</li>
+</ul>
+<h5 id="terrain-settings"><strong>Terrain Settings</strong></h5>
+<ul>
+<li><strong>Height Scale</strong> - adjusts the overall height of the terrain by applying a multiplier to both the red and green channels of the Source Heightmap.</li>
+<li><strong>Terrain Material</strong> - is the material the terrain will be rendered with. Currently, only the <strong>Simple Terrain</strong> and <strong>Terraform Terrain</strong> shaders are supported. Custom shaders can be written.</li>
+<li><strong>Terrain Heightmap</strong> - specifies the heightmap applied to the terrain with the red channel representing base height and the green channel showing erodible layers above it. Using a 16-bit per channel texture is recommended to avoid artifacts like stepping or terracing.</li>
+<li><strong>Shadow Light</strong> - is used to perform a main shadow culling pass on the GPULOD Terrain to accelerated shadow rendering.</li>
+</ul>
+<h5 id="collision"><strong>Collision</strong></h5>
+<ul>
+<li><strong>Create Collider</strong> - toggles the generation of a TerrainCollider to use for physics.</li>
+<li><strong>Resolution</strong> - the quality of the TerrainCollider grid. Higher resolutions means more accurate physics, at the cost of longer generation times. Internally the grids resolution is resolution+1.</li>
+<li><strong>Update Realtime</strong> - update the collider in real time every Nth frame to match the collider with the rendered data. Updating the collider requires the GPU terrain data to be read back to the CPU and applied to the TerrainData this can be expensive.</li>
+<li><strong>Frequency</strong> - update the collider in real time every Nth frame to match the collider with the rendered data. Updating the collider requires the GPU terrain data to be read back to the CPU and applied to the TerrainData, which can be resource-intensive.</li>
+<li><strong>Timeslice</strong> - splits the update of the heightmap in several segments. Each segment will be rendered on a different frame. A full collider update takes this many frames.</li>
+</ul>
+<h5 id="saving-and-loading-beta"><strong>Saving and Loading (BETA)</strong></h5>
+<p><sub><strong>This functionality is subject to future changes.</strong></sub></p>
+<p>The state of the terrain can both be saved and loaded back in by using the <strong>SaveTerrain</strong> and <strong>LoadTerrain</strong>. The result can be saved and loaded as a <a href="https://openexr.com/en/latest/">.exr*</a> or <a href="https://en.wikipedia.org/wiki/PNG">.png</a>. The functionality is also exposed in the editor for testing purposes.</p>
+<p>Parameters:</p>
+<ul>
+<li><em>directory</em> - the directory where the file will be saved to/loaded from.</li>
+<li><em>filename</em> - the name of the file to save/load.</li>
+<li><em>format</em> - the format to save/load. Currently only exr and png is supported.</li>
+</ul>
+<p><sub>* Loading .exr files is only available from Unity 6 and onward due to no functionality existing in older versions.</sub></p>
+<p><a name="terraform-terrain"></a></p>
+<h4 id="terraform-terrain">Terraform Terrain</h4>
+<p>The <strong>Terraform Terrain</strong> component is an extension of the <strong>Simple Terrain</strong> component. It adds an extra <a href="https://en.wikipedia.org/wiki/Texture_splatting">splat map</a> that the <a href="#terraform-layer">Terraform Layer</a> makes modifications to. This splat map is used to represent different terrain layers on the base layer of the terrain. It is rendered by the <strong>FluidFrenzy/TerraformTerrain</strong> shader.</p>
+<p><img src="documentation~/images/terraformterrain.png" alt="Terraform Terrain"></p>
+<ul>
+<li><strong>Splatmap</strong> - is applied to the Terraformed terrain as a mask to determine which layer of textures and material properties of the assigned <strong>Terrain Material</strong> to use. The splat map is only applied to the base layer since there is only 1 erodible material.
+Each channel in the splatmap corresponds to a layer of the <strong>Terrain Material</strong>.
+<ul>
+<li>Layer 1: red</li>
+<li>Layer 2: green</li>
+<li>Layer 3: blue</li>
+<li>Layer 4: alpha</li>
+</ul>
+</li>
+</ul>
+<p><a name="terraform-terrain-shader"></a></p>
+<h4 id="terraform-terrain-shader">Terraform Terrain Shader</h4>
+<p>The Terraform Terrain Shader handles the rendering of the Terraform Terrain. It has layers with texture slots for rendering the layers of the terrain. The layers 1 to 4 are layers that are rendered based of the non-erodible base layer of the terrain. The height of these layers is controlled by the heightmap's red channel. The heightmap and splatmap(RGBA) can be modified manually or by the <strong>Terraform Terrain Layer</strong> due to fluid mixing. Each layer corresponds to a channel in the splatmap as described above. The <strong>Top/Erosion Layer</strong> has a fixed color layer that cannot have its appearance changed as its visibility and height is controlled by the heightmap's green channel.</p>
+<p><img src="documentation~/images/terraformterrain_shader.png" alt="alt text"></p>
+<ul>
+<li><strong>Albedo</strong> - albedo texture and color(multiplier) of the layer</li>
+<li><strong>Normal Map</strong> - normal map of the layer</li>
+<li><strong>Mask Map</strong> - metallic(R), occlusion(G), smoothness(A) of the layer.</li>
+</ul>
+<hr>
+<div style="page-break-after: always;"></div>
+<p><a name="fluid-modifiers"></a></p>
+<h2 id="8-fluid-modifiers">8. Fluid Modifiers</h2>
+<p><strong>Fluid Modifiers</strong> are <em>Components</em> that can be attached to a <em>GameObject</em>. They are used to interact with the simulation in multiple ways, ranging from adding/removing fluids and applying forces. There are several <strong>Fluid Modifier</strong> types each with specific behaviors.</p>
+<p><a name="fluid-modifier-volume"></a></p>
+<h3 id="fluid-modifier-volume">Fluid Modifier Volume</h3>
+<p><strong>Fluid Modifier Volume</strong> has multiple types that can be used simultaneously. The types are:</p>
+<p><img src="documentation~/images/fluidsource.png" alt="Fluid Modifier Volume"></p>
+<p><a name="fluid-volume-source"></a></p>
+<h4 id="source">Source</h4>
+<p>Is used to add/remove fluid from the simulation.</p>
+<ul>
+<li><strong>Mode</strong> - sets the input mode of the modifier.
+Options:
+<ul>
+<li><em>Circle</em> - the modifier inputs the fluid in a circular shape.</li>
+<li><em>Box</em> - the modifier inputs fluid in a rectangular shape.</li>
+<li><em>Texture</em> - the modifier inputs the fluid from a source texture.</li>
+</ul>
+</li>
+<li><strong>BlendMode</strong> - set the blend mode of the modifier
+Options:
+<ul>
+<li><em>Set:</em> replaces the current fluid height.</li>
+<li><em>Additive:</em> adds or removes fluid height.</li>
+<li><em>Minimum</em>: prevents the fluid from exceeding this height.</li>
+<li><em>Maximum</em>: prevents the fluid from going below this height.</li>
+</ul>
+</li>
+<li><strong>Dynamic</strong> - enables/disables if the modifier can be moved. When disabled the modifier will write to a static texture at the start of the simulation. This is useful if you have many fluid sources and want to improve your performance.</li>
+<li><strong>Size</strong> - adjusts the size of the volume in world space.</li>
+<li><strong>Strength</strong> - adjusts the amount of fluids input by the volume</li>
+<li><strong>Falloff</strong> - Adjusts the curve of the distance-based strength to fall off faster/slower when the distance from the center is greater. Use this to create large but more focused fluid sources. A higher value means the source strength falls off faster.</li>
+<li><strong>Texture</strong> - the texture to use as an input. Only the red channel is used.</li>
+<li><strong>Layer</strong> - the layer to add the fluids to.</li>
+</ul>
+<p><a name="fluid-volume-flow"></a></p>
+<h4 id="flow">Flow</h4>
+<p>is used to add a force to the velocity field of the simulation. An example of this would be a boat's motor pushing away foam or a whirlpool.</p>
+<ul>
+<li><strong>Mode</strong> - is the input mode of the modifier.
+Options:
+<ul>
+<li><em>Circle</em> - the modifier inputs the flow in a direction within a circular shape.</li>
+<li><em>Vortex</em> - the modifier inputs the flow of a vortex. The flow shape will be circular but has control over the radial flow and the inward flow</li>
+<li><em>Texture</em> - the modifier inputs the flow direction from a flow map texture.</li>
+</ul>
+</li>
+<li><strong>BlendMode</strong> - set the blend mode of the modifier
+Options:
+<ul>
+<li><em>Set:</em> replaces the current velocity of the velocity field.</li>
+<li><em>Additive:</em> adds the flow to the current velocity in the velocity field.</li>
+<li><em>Damping:</em> reduces the velocity in the velocity field.&quot;</li>
+</ul>
+</li>
+<li><strong>Direction</strong> - is the 2D direction that the flow force will be applied in simulation space.</li>
+<li><strong>Size</strong> - adjusts the size of the flow volume in world space.</li>
+<li><strong>Strength</strong> adjusts the amount of flow applied to the velocity field. For Vortex mode, this is the inward flow to the center.</li>
+<li><strong>Falloff</strong> - adjusts the curve of the distance-based strength to fall off faster/slower when the distance from the center is greater. Use this to create sharper/flatter wave/vortex shapes. Higher values mean a faster falloff.</li>
+<li><strong>Radial Flow Strength</strong> - adjusts the amount of radial flow applied to the velocity field for vortex mode. Higher values make vortices flow faster.</li>
+<li><strong>BlendMode</strong> - set the mode used to blend in the velocity to the simulation<em>Set:</em> replaces the current flow of the velocity field.
+Options:
+<ul>
+<li><em>Set:</em> replaces the current flow of the velocity field.</li>
+<li><em>Additive:</em> adds the flow to the current flow in the velocity field.</li>
+</ul>
+</li>
+<li><strong>Texture</strong> -  flow map texture that writes its red &amp; green channels into the velocity field. This texture is unpacked from 0 to 1 range to -1 to 1 range, so anything below 0.5 will be left/down and anything above will be right/up. For more information see: https://catlikecoding.com/unity/tutorials/flow/texture-distortion/</li>
+</ul>
+<p><a name="fluid-volume-force"></a></p>
+<h4 id="force">Force</h4>
+<p>Is used to add a displacement force to the simulation. There are several types of forces ranging from waves, splashes and whirlpools. This modifier mainly works on the FluxFluidSimulation, some effects might translate to the FlowFluidSimulation, but will do the same as the <strong>Flow</strong> mode.</p>
+<ul>
+<li><strong>mode</strong> sets the input mode of the modifier.
+Options:
+<ul>
+<li><em>Circle</em> - creates a force in a direction within a circular shape. This is useful for creating waves and pushing fluids around.</li>
+<li><em>Vortex</em> - create a force that moves fluids down with a distance-based falloff, creating a vortex/whirlpool-like shape.</li>
+<li><em>Splash</em> - creates a splash effect on the fluid surface. Pushes fluids in an outward direction from the center so that the simulation can move it back in, causing a splash effect.</li>
+<li><em>Texture</em> - creates forces from a texture input. The red channel of this texture will be used as a height displacement. This can be used to create multiple fluid effects in one drawcall.</li>
+</ul>
+</li>
+<li><strong>BlendMode</strong> - set the blend mode of the modifier
+Options:
+<ul>
+<li><em>Additive:</em> adds or removes forces from the outflow field.</li>
+<li><em>Damping:</em> reduces the force in the outflow field.&quot;</li>
+</ul>
+</li>
+<li><strong>Size</strong> - adjusts the size of the modifier in world space.</li>
+<li><strong>Direction</strong> - is the 2D direction that the flow force will be applied in simulation space.</li>
+<li><strong>Strength</strong> - the height of the wave/splash, the depth of the vortex, or the strength to apply the supplied texture.</li>
+<li><strong>Falloff</strong> - adjusts the curve of the distance-based strength to fall off faster/slower when the distance from the center is greater. Use this to create sharper/flatter wave/vortex shapes. Higher values mean a faster falloff.</li>
+<li><strong>Texture</strong> - the texture to use as an input into the outflow texture. Only the red channel is as a height used.</li>
+</ul>
+<p><a name="fluid-modifier-waves"></a></p>
+<h3 id="fluid-modifier-waves">Fluid Modifier Waves</h3>
+<p><strong>Fluid Modifier Waves</strong> applies a displacement force to the simulation to replicate waves generated by external forces like wind.</p>
+<p><img src="documentation~/images/fluidmodifier_waves.png" alt="Fluid Modifier Waves"></p>
+<ul>
+<li><strong>Strength</strong> - the amount of force to be applied in regions where waves are being generated.</li>
+<li><strong>Wave Count</strong> - the number of waves/octaves to generate. Each wave will be a value between the following ranges below.
+<ul>
+<li><em>Wavelength</em> - the range of possibly sizes for the waves</li>
+<li><em>Direction</em> - the directions the waves should be traveling in in degrees.</li>
+<li><em>Amplitude</em> - the amplitude/height of the waves.</li>
+<li><em>Speed</em> - generate waves based on a noise texture to break up repeating patterns. The height of small noise waves.
+= <strong>Noise Amplitude</strong> - noiseAmplitude</li>
+</ul>
+</li>
+</ul>
+<p><a name="fluid-modifier-pressure"></a></p>
+<h3 id="fluid-modifier-pressure">Fluid Modifier Pressure</h3>
+<p><strong>Fluid Modifier Pressure</strong> applies a displacement force to the simulation based on the pressure generated by the velocity field. Areas of high pressure where fluid pushes against an obstacle like terrain or object will become elevated making the fluid field appear like it is accumulating before spreading around the obstacle.
+<em>Note: for this modifier to function the simulation needs to use additive velocity mode in the <a href="#flux-fluid-simulation-settings">Fluid Simulation Settings</a></em>.</p>
+<p><img src="documentation~/images/fluidmodifier_pressure.png" alt="Fluid Modifier Pressure"></p>
+<ul>
+<li><strong>Pressure Range</strong> - is the range at which the pressure is high enough to start applying forces to the fluid simulation. Any pressure below the minimum value will apply no forces, and anything above the maximum will apply the full strength. Anything in between is interpolated using <a href="https://en.wikipedia.org/wiki/Smoothstep">smoothstep</a>.</li>
+<li><strong>Strength</strong> - is the amount of force to be applied when there is enough pressure built up in the fluid simulation.</li>
+</ul>
+<p><a name="foam-modifier"></a></p>
+<h3 id="foam-modifier">Foam Modifier</h3>
+<p>The <strong>Foam Modifier</strong> component adds and removes foam to the <strong>Foam Layer</strong> based on settings and transform of the object.
+<img src="documentation~/images/foammodifier.png" alt="foammodifier"></p>
+<ul>
+<li><strong>Strength</strong> - adjusts the amount of foam to add or remove.</li>
+<li><strong>exponent</strong> - the falloff/shape of the foam added.</li>
+<li><strong>size</strong> - adjusts the size/area that is covered by the modifier to add foam in that region.</li>
+</ul>
+<hr>
+<div style="page-break-after: always;"></div>
+<p><a name="interaction-scripting"></a></p>
+<h2 id="9-c-interaction--scripting">9. C# Interaction &amp; Scripting</h2>
+<p>Fluid Frenzy offers several methods to interact with the Fluid Simulation on the C# side. It is recommended to use the functions available in FluidSimulationManager.cs
+<br></p>
+<h4 id="adding-fluid">Adding Fluid</h4>
+<p>Add Fluid to the active Fluid Simulations in the scene at a using the following functions:</p>
+<pre class="hljs"><code><div>AddFluid(Vector3 worldPos, Vector2 size, <span class="hljs-keyword">float</span> amount, <span class="hljs-keyword">float</span> falloff, <span class="hljs-keyword">int</span> layer, <span class="hljs-keyword">float</span> timestep)
+</div></code></pre>
+<p>Adds a amount of fluid in at the specified location and size.
+<br></p>
+<h4 id="sampling-the-simulation">Sampling the simulation.</h4>
+<p>Sample the height and/or velocity data of all Fluid Simulations using the following functions.</p>
+<h5 id="height--velocity">Height &amp; Velocity</h5>
+<pre class="hljs"><code><div>GetHeight(Vector3 worldPos, <span class="hljs-keyword">out</span> Vector2 heightData)
+GetHeightVelocity(Vector3 worldPos, <span class="hljs-keyword">out</span> Vector2 heightData, <span class="hljs-keyword">out</span> Vector3 velocity)
+</div></code></pre>
+<p><em>Samples the height and/or velocity at the specified world space position</em></p>
+<ul>
+<li><em>heightData.x contains the total height in worldspace, including the height of the underlying terrain.</em></li>
+<li><em>heightData.y contains depth of the fluid in relation to the underlying terrain.</em></li>
+<li><em>velocity contains the velocity of the fluid.</em>
+<br></li>
+</ul>
+<h5 id="normals">Normals</h5>
+<p>Sample the world space normal vector of the Fluid Simulation using the following functions.</p>
+<pre class="hljs"><code><div><span class="hljs-function"><span class="hljs-keyword">bool</span> <span class="hljs-title">GetNormal</span>(<span class="hljs-params">Vector3 worldPos, <span class="hljs-keyword">out</span> Vector3 normal</span>)
+</span></div></code></pre>
+<p><em>Samples the normal at the specified world space position</em>
+<br></p>
+<h5 id="distance-field">Distance Field</h5>
+<p>Sample the Fluid Simulation distance field using the following functions:</p>
+<pre class="hljs"><code><div>GetNeartestFluidLocation2D(Vector3 worldPos, <span class="hljs-keyword">out</span> Vector3 fluidLocation)
+</div></code></pre>
+<p><em>Samples the fluid distance field to find the nearest fluid location .
+Use this function if you want to sample other Fluid Simulation data at the nearest location, for example the velocity to dim the audio of fluid based on the speed of the fluid</em></p>
+<ul>
+<li><em>fluidLocation The resulting nearest location to worldPos containing fluid in 2D space. The x and z are the location sampled from the distance field. The y is the worldPos.y</em></li>
+</ul>
+<pre class="hljs"><code><div>GetNeartestFluidLocation3D(Vector3 worldPos, <span class="hljs-keyword">out</span> Vector3 fluidLocation)
+</div></code></pre>
+<p><em>Samples the fluid distance field to find the nearest fluid location. Unlike <strong>GetNeartestFluidLocation2D</strong> this returns the location of the fluid including the world space height of the fluid. This can be useful for directly positioning objects like an audio source at that location.</em></p>
+<ul>
+<li><em>fluidLocation The resulting nearest location to worldPos containing fluid.</em></li>
+</ul>
+<h5 id="example">Example</h5>
+<p>This script places a GameObject containing a AudioSource at the nearest fluid contained in the Fluid Simulation relative to the object. This could be attached to a camera of player object.</p>
+<pre class="hljs"><code><div><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title">FluidFinder</span> : <span class="hljs-title">MonoBehaviour</span>
+{
+    <span class="hljs-keyword">public</span> GameObject audioSource;
+
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">Update</span>(<span class="hljs-params"></span>)</span>
+    {
+        FluidFrenzy.FluidSimulationManager.GetNeartestFluidLocation3D(transform.position, <span class="hljs-keyword">out</span> Vector3 location);
+        audioSource.transform.position = location;
+    }
+}
+</div></code></pre>
+<hr>
+<div style="page-break-after: always;"></div>
+<p><a name="using-shadergraph"></a></p>
+<h2 id="10-using-shadergraph">10. Using ShaderGraph</h2>
+<p>Create your own shaders using ShaderGraph and the Fluid Frenzy ShaderGraph nodes. You can create custom shaders for the <strong>Fluid Simulation</strong>, <strong>Terraform Terrain</strong>, and <strong>Procedural particles</strong>. To get started it is recommended to look at the example shader found at <code>FluidFrenzy\Runtime\Rendering\Shaders\ShaderGraph\SampleFluidSimple</code>. This example demonstrates how to sample the fluid simulation's data like the height, depth. velocity, layer, normals and how to apply flowmapping.</p>
+<h4 id="fluid-simulation-nodes">Fluid Simulation Nodes</h4>
+<table>
+<thead>
+<tr>
+<th>Node</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ApplyClipSpaceOffset</td>
+<td>Applies a depth offset to the clipspace position</td>
+</tr>
+<tr>
+<td>ClampVector2</td>
+<td>Clamps a Vector2 to a given length</td>
+</tr>
+<tr>
+<td>ClipFluid</td>
+<td>Calls hlsl clip to discard any invisible fluid layer's pixels.</td>
+</tr>
+<tr>
+<td>EvaluateWaterFoamMask</td>
+<td>Evaluate the visibly of the foam based on factors like the selected mode, albedo, and foam mask.</td>
+</tr>
+<tr>
+<td>FluidClipHeight</td>
+<td>Shader subgraph for fluid clip height</td>
+</tr>
+<tr>
+<td>FluidUV0To1</td>
+<td>Returns the 0 to 1 UV based of the FluidUV from the SampleSimulationData node.</td>
+</tr>
+<tr>
+<td>FluidUVGrid</td>
+<td>Returns the Grid UV based of the FluidUV from the SampleSimulationData node. This UV matches the Unity Terrain height sampling UV.</td>
+</tr>
+<tr>
+<td>LayerToMask</td>
+<td>Converts the layer data from the SampleSimulationData to a -1 to 1 mask.</td>
+</tr>
+<tr>
+<td>SampleFoam</td>
+<td>Samples the fluid simulation's foam mask.</td>
+</tr>
+<tr>
+<td>SampleHeightVelocity</td>
+<td>Samples the fluid simulation's height and velocity data.</td>
+</tr>
+<tr>
+<td>SampleNormal</td>
+<td>Samples the fluid simulation's surface normal.</td>
+</tr>
+<tr>
+<td>SampleSimulationData</td>
+<td>Samples all the fluid simulation data at a provided UV coordinate.</td>
+</tr>
+<tr>
+<td>SampleSimulationDataFromPositionOS</td>
+<td>Samples all the fluid simulation data at a provided object space position.</td>
+</tr>
+<tr>
+<td>SampleSimulationDataFromPositionWS</td>
+<td>Samples all the fluid simulation data at a provided world space position.</td>
+</tr>
+<tr>
+<td>SampleTerrain</td>
+<td>Samples the terrain height used in the fluid simulation.</td>
+</tr>
+<tr>
+<td>SampleTex2DFlow</td>
+<td>Samples the provided texture using the selected flow mapping technique.</td>
+</tr>
+<tr>
+<td>SampleTex2DFlowDynamic</td>
+<td>Samples the provided texture using the dynamic flow mapping technique.</td>
+</tr>
+<tr>
+<td>SampleTex2DFlowStatic</td>
+<td>Samples the provided texture using the static flow mapping technique.</td>
+</tr>
+<tr>
+<td>SampleVelocity</td>
+<td>Samples the fluid simulation's velocity data.</td>
+</tr>
+<tr>
+<td>UVToBorderMask</td>
+<td>Convert the UV into a soft border fading to black on the edges.</td>
+</tr>
+<tr>
+<td>UVToBorderMaskInverted</td>
+<td>Convert the UV into a soft border fading to white on the edges.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="terraform-terrain-nodes">Terraform Terrain Nodes</h4>
+<table>
+<thead>
+<tr>
+<th>Node</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SampleHeightMap</td>
+<td>Samples the Terraform Terrain Heightmap.</td>
+</tr>
+<tr>
+<td>SampleLayers</td>
+<td>Samples and blends all the layers of the Terraform Terrain shader based on the splatmap mask.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="particle-nodes">Particle Nodes</h4>
+<table>
+<thead>
+<tr>
+<th>Node</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SampleParticleData</td>
+<td>Samples the particle simulation's graphics buffer to retrieve it's data.</td>
+</tr>
+<tr>
+<td>SampleParticleVertexData</td>
+<td>Sample the vertex position's of the particle.</td>
+</tr>
+<tr>
+<td>TransformParticleToBillboard</td>
+<td>Transform the particle and particle vertex data into a billboard.</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<div style="page-break-after: always;"></div>
+<p><a name="tiled-simulation"></a></p>
+<h2 id="11-tiled-simulations-beta">11. Tiled Simulations (Beta)</h2>
+<p>Tiled Simulations have been made available in Fluid Frenzy in version v1.0.6 as a beta feature if there any bugs, issues or suggestions please report them <a href="https://github.com/FrenzyByte/fluidfrenzy/issues">here</a>.</p>
+<p><img src="documentation~/images/tiled_simulation_playersettings.png" alt="Tiled Simulation Gizmos"></p>
+<p>When requiring multiple terrains to make up a bigger world, Fluid Frenzy can add a simulation to each of these terrains and connect the simulations together. This feature allows neighbouring simulations to interact with each other, Fluid can flow between simulations freely.</p>
+<p>Neighbouring simulations can be added using the scene view gizmos similar to how the Unity Terrain system adds terrain tiles. Pressing the gizmo adds a new <a href="#fluid-simulation">Fluid Simulation</a> and attempts to automatically copy all settings assigned to the original fluid Simulation to the new simulation and connect up any terrain (if available).</p>
+<p><img src="documentation~/images/tiled_simulation.png" alt="Tiled Simulation Gizmos"></p>
+<p>Alternatively neighbours can be setup manually by dragging a <a href="#fluid-simulation">Fluid Simulation</a> in the corresponding <em>Neighbour</em> field <a href="#fluid-simulation">Fluid Simulation</a>  in the inspector.</p>
+<p><img src="documentation~/images/tiled_simulation_neighbours.png" alt="Tiled Simulation Inspector"></p>
+<p>When neighbouring tiles use features like flow/foam mapping they require extra padding to simulate the same as their neighbour for optimal performance. The setting for padding can be found on the <a href="#flux-fluid-simulation-settings">Fluid Simulation Settings</a>.</p>
+<p><img src="documentation~/images/tiled_simulation_padding.png" alt="alt text"></p>
+<p>The amount of padding required depends on the resolution of the texture and defaults to 0%. The padding can be increased by multiple of two increments.</p>
+<hr>
+<div style="page-break-after: always;"></div>
+<p><a name="physics-colliders"></a></p>
+<h2 id="12-physics-colliders">12. Physics Colliders</h2>
+<p>Fluid Frenzy has optional support for Unity's physics colliders and raycasting by generating a collider for the <strong>SimpleTerrain/TerraformTerrain</strong> and <strong>FluidSimulation</strong>.
+Since Fluid Frenzy simulates entirely on the GPU the data needs to be read back to the CPU to generate a collider. Both the GPU-readback and generation are expensive operations.
+To prevent large stalls the update is performed asynchronously and uses timeslicing over multiple frames. The more timesliced frames the higher the update delay, but the lower the per frame cost.</p>
+<p>There are several settings to modify the quality and performance of the collider:</p>
+<p><img src="documentation~/images/physics-collider.png" alt="physics collider"></p>
+<ul>
+<li><strong>Create Collider</strong> - toggles the generation of a TerrainCollider to use for physics.</li>
+<li><strong>Resolution</strong> - the quality of the TerrainCollider grid. Higher resolutions means more accurate physics, at the cost of longer generation times. Internally the grids resolution is resolution+1.</li>
+<li><strong>Update Realtime</strong> - update the collider in real time every Nth frame to match the collider with the rendered data. Updating the collider requires the GPU terrain data to be read back to the CPU and applied to the TerrainData this can be expensive.</li>
+<li><strong>Frequency</strong> - update the collider in real time every Nth frame to match the collider with the rendered data. Updating the collider requires the GPU terrain data to be read back to the CPU and applied to the TerrainData, which can be resource-intensive.</li>
+<li><strong>Timeslice</strong> - splits the update of the heightmap in several segments. Each segment will be rendered on a different frame. A full collider update takes this many frames.</li>
+</ul>
+<hr>
+<div style="page-break-after: always;"></div>
+<p><a name="simulation-debug-editor"></a></p>
+<h2 id="13-simulation-debugger">13. Simulation Debugger</h2>
+<p>Fluid Frenzy allows you to visually debug the fluid simulation buffers in a custom debug editor window. The window can be opened by clicking the <img src="documentation~/images/simulation_debugger_bugbutton.png" alt="alt text"> button in the Fluid Simulation component or by clicking <em>Window &gt; Fluid Frenzy &gt; Debugger</em>.</p>
+<p><img src="documentation~/images/simulation_debugger.png" alt="alt text"></p>
+<p>In this editor you can see information about each of the fluid simulation's in your scene and it's buffers. The editor can be quite resource intensive due to it constantly refreshing, you can disable this by turning off the <strong>Live</strong> button.</p>
+<hr>
+<div style="page-break-after: always;"></div>
+<p><a name="third-party-support"></a></p>
+<h2 id="14-third-party-support">14. Third-party Support</h2>
+<p>Fluid Frenzy has support for third-party assets, if you make use of a asset and would like it to work with with Fluid Frenzy submit a feature request and we will investigate integration options.
+If you are a Unity Asset Store publisher and wish for Fluid Frenzy to support your asset feel free to contact me!.
+Currently Fluid Frenzy supports the following assets:</p>
+<h3 id="enviro-3-sky-and-weather">Enviro 3 Sky and Weather</h3>
+<p>Fluid Frenzy has support for <a href="https://assetstore.unity.com/packages/tools/particles-effects/enviro-3-sky-and-weather-236601">Enviro 3 Sky and Weather</a>.
+Support is directly integrated in the Water and Lava shader and will automatically be enabled when the Enviro 3 package is installed in your project.
+If it does not work automatically by default you may have to run the following command: <em>Edit &gt; Fluid Frenzy &gt; Generate External Shader Compatibility</em>.</p>
+<p>If the asset does not exist in the default location it is installedt to by default Fluid Frenzy will attempt to find the asset and automatically patch the shader headers. See <em>ExternalCompatibilityGenerate.cs</em> for more information is this does not work as expected.</p>
+<p><img src="documentation~/images/thirdparty_enviro3.png" alt="alt text"></p>
+<h3 id="curved-world">Curved World</h3>
+<p>Fluid Frenzy has support for <a href="https://assetstore.unity.com/packages/vfx/shaders/curved-world-173251">Curved World</a>.
+Support is directly integrated in the water and lava shader the same way as any of the shaders included in the Curved World asset.
+If it does not work automatically by default you may have to run the following command: <em>Edit &gt; Fluid Frenzy &gt; Generate External Shader Compatibility</em>.</p>
+<hr>
+<div style="page-break-after: always;"></div>
+<p><a name="future-updates-roadmap"></a></p>
+<h2 id="15-future-updates--roadmap">15. Future Updates &amp; Roadmap</h2>
+<p>These are some future features that are planned to be supported in Fluid Frenzy.</p>
+<ul>
+<li><strong>Performance optimizations:</strong> Continuously work on improving the performance of the simulation and rendering to allow for larger and more complex fluid simulations without sacrificing speed.</li>
+<li><strong>Custom shader support:</strong> Enable developers to create and implement custom shaders for the fluid simulation and rendering, providing more options for visual effects. <em>Feature added in v1.2.18</em></li>
+<li><strong>Tiled Simulations:</strong> <a href="#8-tiled-simulations-beta">Beta feature added in v1.0.6</a> Allow neighboring simulations to interact with each other. The purpose of tiled simulations is to create bigger simulation areas where simulations that are too far away can be disabled.</li>
+<li><strong>Simulation Regions/Domains:</strong> <em>Feature added in v1.2.1</em>
+Allow only parts of the terrain to interact with the simulation, creating smaller simulations within a terrain instead of the full terrain being used by automatically grabbing the correct area of the source terrains.</li>
+<li><strong>HDRP Support:</strong> Beta support for HDRP haas been added in v1.2.8. Shaders for HDRP have been added and a special mode for using it with the <a href="#hdrp-water-system">HDRP Water System</a></li>
+<li><strong>Underwater Rendering:</strong> Enable rendering features like underwater rendering when the player/camera goes below the water.</li>
+</ul>
+
+</body>
+</html>

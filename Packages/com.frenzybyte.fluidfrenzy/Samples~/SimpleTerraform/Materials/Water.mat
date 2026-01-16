@@ -1,0 +1,101 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Water
+  m_Shader: {fileID: 4800000, guid: e80f85116a2a050418071594363e93f4, type: 3}
+  m_ValidKeywords:
+  - DYNAMIC_FLOW_MAPPING
+  - _DISPLACEMENTWAVES_ON
+  - _FOAM_NORMALMAP
+  - _NORMALMAP
+  - _PLANAR_REFLECTION_ON
+  - _SCREENSPACE_REFRACTION_ON
+  - _SHADOWMAP_HARD
+  m_InvalidKeywords:
+  - _DISPLACEMENTMAP
+  - _SHADOWMAP_ON
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 1
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: 2510
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _FoamNormalMap:
+        m_Texture: {fileID: 2800000, guid: 515665f7ae9a0ea43813c2fc519aafdf, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _FoamTexture:
+        m_Texture: {fileID: 2800000, guid: 64c12d2b4f9440045bb9334224ce76a9, type: 3}
+        m_Scale: {x: 30, y: 30}
+        m_Offset: {x: 0, y: 0}
+    - _WaveNormals:
+        m_Texture: {fileID: 2800000, guid: 02efeb67b3ea8be4580b653995b06ba5, type: 3}
+        m_Scale: {x: 50, y: 50}
+        m_Offset: {x: 0, y: 0}
+    m_Ints:
+    - _DisplacementWaves: 1
+    - _DstBlend: 0
+    - _PlanarReflections: 1
+    - _ScreenSpaceRefraction: 1
+    - _ShadowMap: 1
+    - _SrcBlend: 1
+    m_Floats:
+    - _AbsorptionDepthScale: 0.5
+    - _DisplacementPhase: 1
+    - _DisplacementScale: 200
+    - _DisplacementSteepness: 0
+    - _DisplacementWaveAmplitude: 0.25
+    - _DisplacementWaveLength: 2
+    - _DisplacementWaveSpeed: 0.1
+    - _DisplacementWavesScale: 1
+    - _ExponentialClipOffset: 0.25
+    - _FoamNormalStrength: 2
+    - _Layer: 0
+    - _LinearClipOffset: 0
+    - _PlanarReflections: 1
+    - _ReceiveShadows: 0
+    - _ReflectionDistortion: 0.1
+    - _RefractionDistortion: 0.05
+    - _ScatterAmbient: 0.1
+    - _ScatterDepthPower: 0.5
+    - _ScatterDepthScaleMax: 5
+    - _ScatterDepthScaleMin: 1
+    - _ScatterFoamIntensity: 0.5
+    - _ScatterIntensity: 1
+    - _ScatterLightIntensity: 10
+    - _ScatterViewIntensity: 0.1
+    - _ScreenSpaceRefraction: 1
+    - _ShadowMap: 1
+    - _SmoothnessTextureChannel: 0
+    - _SpecularIntensity: 1
+    - _ToggleWaterDivergence: 0
+    - _ToggleWaterFlow: 0
+    - _ToggleWaterFoam: 0
+    - _ToggleWaterHeight: 0
+    - _ToggleWaterNormals: 0
+    - _ToggleWaterPressure: 0
+    - _ToggleWaterVelocity: 0
+    - _WaveDisplacementStrength: 0
+    - _WaveNormalStrength: 0.5
+    m_Colors:
+    - _DeepColor: {r: 0.08893682, g: 0.39760005, b: 0.497, a: 1}
+    - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
+    - _FoamChannel: {r: 0.26666668, g: 0.46666667, b: 1, a: 0.033333335}
+    - _FoamColor: {r: 0.8113208, g: 0.79218584, b: 0.79218584, a: 1}
+    - _FoamIntensity: {r: 1, g: 1, b: 1, a: 1}
+    - _FoamVisibility: {r: 0, g: 1, b: 0, a: 0}
+    - _ScatterColor: {r: 0.29803923, g: 0.40392157, b: 0.41568628, a: 1}
+    - _ScatterParams: {r: 1, g: 5, b: 0, a: 0}
+    - _ShallowColor: {r: 0, g: 0.15103847, b: 0.23799999, a: 1}
+    - _SpecularParams: {r: 1, g: 50, b: 0, a: 0}
+    - _WaterColor: {r: 0, g: 0.17254902, b: 0.1882353, a: 0.95686275}
+  m_BuildTextureStacks: []

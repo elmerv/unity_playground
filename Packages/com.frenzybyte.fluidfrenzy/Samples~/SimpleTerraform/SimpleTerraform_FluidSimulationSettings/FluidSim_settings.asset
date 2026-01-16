@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa34fb92d0f351f41b221ca635e58d48, type: 3}
+  m_Name: FluidSim_settings
+  m_EditorClassIdentifier: 
+  version: 1
+  runFixedUpdate: 1
+  numberOfCells: {x: 512, y: 512}
+  clipHeight: 0.001
+  cellSize: 0.075
+  waveDamping: 0.1
+  acceleration: 9.8
+  openBorders: 0
+  readBackHeight: 1
+  readBackTimeSliceFrames: 4
+  paddingScale: 0
+  linearEvaporation: 0
+  proportionalEvaporation: 0
+  secondLayer: 1
+  secondLayerCellSize: 0.5
+  secondLayerWaveDamping: 0.25
+  secondLayerAcceleration: 9.8
+  secondLayerLinearEvaporation: 0
+  secondLayerProportionalEvaporation: 0
+  additiveVelocity: 1
+  velocityTextureSize: {x: 512, y: 512}
+  advectionScale: 4
+  advectionIterations: 5
+  velocityDamping: 0.1
+  velocityScale: 1.5
+  velocityMax: 10
+  pressure: 0.9
+  secondLayerAdditiveVelocity: 0
+  secondLayerVelocityScale: 0.125
+  secondLayerCustomViscosity: 1
+  secondLayerViscosity: 0.75
+  secondLayerFlowHeight: 0.071

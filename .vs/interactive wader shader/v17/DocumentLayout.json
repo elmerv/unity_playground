@@ -1,0 +1,266 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Elmer Vasquez\\interactive wader shader\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{D502C0DD-CC91-C70B-C042-1358C25F89EF}|Assembly-CSharp.csproj|c:\\users\\elmer vasquez\\interactive wader shader\\assets\\shaders\\gradientnoise.hlsl||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{D502C0DD-CC91-C70B-C042-1358C25F89EF}|Assembly-CSharp.csproj|solutionrelative:assets\\shaders\\gradientnoise.hlsl||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Elmer Vasquez\\interactive wader shader\\Temp\\GeneratedFromGraph-stainedGlass.shader||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Temp\\GeneratedFromGraph-stainedGlass.shader||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D502C0DD-CC91-C70B-C042-1358C25F89EF}|Assembly-CSharp.csproj|C:\\Users\\Elmer Vasquez\\interactive wader shader\\assets\\playeffects.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D502C0DD-CC91-C70B-C042-1358C25F89EF}|Assembly-CSharp.csproj|solutionrelative:assets\\playeffects.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D502C0DD-CC91-C70B-C042-1358C25F89EF}|Assembly-CSharp.csproj|C:\\Users\\Elmer Vasquez\\interactive wader shader\\assets\\shaders\\disablezwriteut.shader||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{D502C0DD-CC91-C70B-C042-1358C25F89EF}|Assembly-CSharp.csproj|solutionrelative:assets\\shaders\\disablezwriteut.shader||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D502C0DD-CC91-C70B-C042-1358C25F89EF}|Assembly-CSharp.csproj|C:\\Users\\Elmer Vasquez\\interactive wader shader\\assets\\shaders\\add.shader||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{D502C0DD-CC91-C70B-C042-1358C25F89EF}|Assembly-CSharp.csproj|solutionrelative:assets\\shaders\\add.shader||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D502C0DD-CC91-C70B-C042-1358C25F89EF}|Assembly-CSharp.csproj|C:\\Users\\Elmer Vasquez\\interactive wader shader\\assets\\scripts\\simplecameracontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D502C0DD-CC91-C70B-C042-1358C25F89EF}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\simplecameracontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D502C0DD-CC91-C70B-C042-1358C25F89EF}|Assembly-CSharp.csproj|C:\\Users\\Elmer Vasquez\\interactive wader shader\\assets\\shaders\\rippleshader.shader||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{D502C0DD-CC91-C70B-C042-1358C25F89EF}|Assembly-CSharp.csproj|solutionrelative:assets\\shaders\\rippleshader.shader||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D502C0DD-CC91-C70B-C042-1358C25F89EF}|Assembly-CSharp.csproj|C:\\Users\\Elmer Vasquez\\interactive wader shader\\assets\\scripts\\rippleeffect.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D502C0DD-CC91-C70B-C042-1358C25F89EF}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\rippleeffect.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D502C0DD-CC91-C70B-C042-1358C25F89EF}|Assembly-CSharp.csproj|C:\\Users\\Elmer Vasquez\\interactive wader shader\\assets\\scripts\\buoyancy.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D502C0DD-CC91-C70B-C042-1358C25F89EF}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\buoyancy.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Elmer Vasquez\\interactive wader shader\\Assets\\Samples\\Fluid Frenzy\\1.2.12\\SamplesShared\\Scripts\\AppController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Assets\\Samples\\Fluid Frenzy\\1.2.12\\SamplesShared\\Scripts\\AppController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Elmer Vasquez\\interactive wader shader\\Temp\\Compiled-Shader Graphs-PBR_Water_Shader_Graph.shader||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Temp\\Compiled-Shader Graphs-PBR_Water_Shader_Graph.shader||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Elmer Vasquez\\interactive wader shader\\Assets\\Materials\\simpleWaterShader.shader||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Assets\\Materials\\simpleWaterShader.shader||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Elmer Vasquez\\Desktop\\UnrealtorDemo\\CTIN583_Final-main\\Assets\\Prototypes\\Original Prototype\\Exterior_swimming_pool\\Water\\Shaders\\FXWater4Advanced.shader||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Elmer Vasquez\\interactive wader shader\\Library\\PackageCache\\com.unity.render-pipelines.universal@7.3.1\\Shaders\\Lit.shader||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Library\\PackageCache\\com.unity.render-pipelines.universal@7.3.1\\Shaders\\Lit.shader||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Elmer Vasquez\\interactive wader shader\\Assets\\EarthSlam\\Crack\\CrackControll.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Assets\\EarthSlam\\Crack\\CrackControll.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 242,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "gradientNoise.hlsl",
+              "DocumentMoniker": "C:\\Users\\Elmer Vasquez\\interactive wader shader\\Assets\\Shaders\\gradientNoise.hlsl",
+              "RelativeDocumentMoniker": "Assets\\Shaders\\gradientNoise.hlsl",
+              "ToolTip": "C:\\Users\\Elmer Vasquez\\interactive wader shader\\Assets\\Shaders\\gradientNoise.hlsl",
+              "RelativeToolTip": "Assets\\Shaders\\gradientNoise.hlsl",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.002777|",
+              "WhenOpened": "2026-01-11T00:04:14.067Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{eefa5220-e298-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "GeneratedFromGraph-stainedGlass.shader",
+              "DocumentMoniker": "C:\\Users\\Elmer Vasquez\\interactive wader shader\\Temp\\GeneratedFromGraph-stainedGlass.shader",
+              "RelativeDocumentMoniker": "Temp\\GeneratedFromGraph-stainedGlass.shader",
+              "ToolTip": "C:\\Users\\Elmer Vasquez\\interactive wader shader\\Temp\\GeneratedFromGraph-stainedGlass.shader",
+              "RelativeToolTip": "Temp\\GeneratedFromGraph-stainedGlass.shader",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.002777|",
+              "WhenOpened": "2026-01-08T08:11:21.29Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "SimpleCameraController.cs",
+              "DocumentMoniker": "C:\\Users\\Elmer Vasquez\\interactive wader shader\\Assets\\Scripts\\SimpleCameraController.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\SimpleCameraController.cs",
+              "ToolTip": "C:\\Users\\Elmer Vasquez\\interactive wader shader\\Assets\\Scripts\\SimpleCameraController.cs",
+              "RelativeToolTip": "Assets\\Scripts\\SimpleCameraController.cs",
+              "ViewState": "AgIAALMAAADA//////9QwNAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-20T21:11:52.317Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "playEffects.cs",
+              "DocumentMoniker": "C:\\Users\\Elmer Vasquez\\interactive wader shader\\Assets\\playEffects.cs",
+              "RelativeDocumentMoniker": "Assets\\playEffects.cs",
+              "ToolTip": "C:\\Users\\Elmer Vasquez\\interactive wader shader\\Assets\\playEffects.cs",
+              "RelativeToolTip": "Assets\\playEffects.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-05T07:32:04.863Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "CrackControll.cs",
+              "DocumentMoniker": "C:\\Users\\Elmer Vasquez\\interactive wader shader\\Assets\\EarthSlam\\Crack\\CrackControll.cs",
+              "RelativeDocumentMoniker": "Assets\\EarthSlam\\Crack\\CrackControll.cs",
+              "ToolTip": "C:\\Users\\Elmer Vasquez\\interactive wader shader\\Assets\\EarthSlam\\Crack\\CrackControll.cs",
+              "RelativeToolTip": "Assets\\EarthSlam\\Crack\\CrackControll.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-05T05:12:43.666Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "DisableZWriteUT.shader",
+              "DocumentMoniker": "C:\\Users\\Elmer Vasquez\\interactive wader shader\\Assets\\Shaders\\DisableZWriteUT.shader",
+              "RelativeDocumentMoniker": "Assets\\Shaders\\DisableZWriteUT.shader",
+              "ToolTip": "C:\\Users\\Elmer Vasquez\\interactive wader shader\\Assets\\Shaders\\DisableZWriteUT.shader",
+              "RelativeToolTip": "Assets\\Shaders\\DisableZWriteUT.shader",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAIgAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.002777|",
+              "WhenOpened": "2025-10-30T04:17:34.455Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Add.shader",
+              "DocumentMoniker": "C:\\Users\\Elmer Vasquez\\interactive wader shader\\Assets\\Shaders\\Add.shader",
+              "RelativeDocumentMoniker": "Assets\\Shaders\\Add.shader",
+              "ToolTip": "C:\\Users\\Elmer Vasquez\\interactive wader shader\\Assets\\Shaders\\Add.shader",
+              "RelativeToolTip": "Assets\\Shaders\\Add.shader",
+              "ViewState": "AgIAABcAAACAlpmZmZkOwB4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.002777|",
+              "WhenOpened": "2025-12-04T22:57:42.847Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "RippleEffect.cs",
+              "DocumentMoniker": "C:\\Users\\Elmer Vasquez\\interactive wader shader\\Assets\\Scripts\\RippleEffect.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\RippleEffect.cs",
+              "ToolTip": "C:\\Users\\Elmer Vasquez\\interactive wader shader\\Assets\\Scripts\\RippleEffect.cs",
+              "RelativeToolTip": "Assets\\Scripts\\RippleEffect.cs",
+              "ViewState": "AgIAABMAAAAAAAAAAAAewCgAAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-26T19:02:47.597Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "AppController.cs",
+              "DocumentMoniker": "C:\\Users\\Elmer Vasquez\\interactive wader shader\\Assets\\Samples\\Fluid Frenzy\\1.2.12\\SamplesShared\\Scripts\\AppController.cs",
+              "RelativeDocumentMoniker": "Assets\\Samples\\Fluid Frenzy\\1.2.12\\SamplesShared\\Scripts\\AppController.cs",
+              "ToolTip": "C:\\Users\\Elmer Vasquez\\interactive wader shader\\Assets\\Samples\\Fluid Frenzy\\1.2.12\\SamplesShared\\Scripts\\AppController.cs",
+              "RelativeToolTip": "Assets\\Samples\\Fluid Frenzy\\1.2.12\\SamplesShared\\Scripts\\AppController.cs",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-16T23:24:52.53Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "RippleShader.shader",
+              "DocumentMoniker": "C:\\Users\\Elmer Vasquez\\interactive wader shader\\Assets\\Shaders\\RippleShader.shader",
+              "RelativeDocumentMoniker": "Assets\\Shaders\\RippleShader.shader",
+              "ToolTip": "C:\\Users\\Elmer Vasquez\\interactive wader shader\\Assets\\Shaders\\RippleShader.shader",
+              "RelativeToolTip": "Assets\\Shaders\\RippleShader.shader",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.002777|",
+              "WhenOpened": "2025-10-16T21:43:58.367Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Compiled-Shader Graphs-PBR_Water_Shader_Graph.shader",
+              "DocumentMoniker": "C:\\Users\\Elmer Vasquez\\interactive wader shader\\Temp\\Compiled-Shader Graphs-PBR_Water_Shader_Graph.shader",
+              "RelativeDocumentMoniker": "Temp\\Compiled-Shader Graphs-PBR_Water_Shader_Graph.shader",
+              "ToolTip": "C:\\Users\\Elmer Vasquez\\interactive wader shader\\Temp\\Compiled-Shader Graphs-PBR_Water_Shader_Graph.shader",
+              "RelativeToolTip": "Temp\\Compiled-Shader Graphs-PBR_Water_Shader_Graph.shader",
+              "ViewState": "AgIAACABAAAAAAAAAAAAADMBAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.002777|",
+              "WhenOpened": "2025-10-12T02:06:25.086Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Buoyancy.cs",
+              "DocumentMoniker": "C:\\Users\\Elmer Vasquez\\interactive wader shader\\Assets\\Scripts\\Buoyancy.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Buoyancy.cs",
+              "ToolTip": "C:\\Users\\Elmer Vasquez\\interactive wader shader\\Assets\\Scripts\\Buoyancy.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Buoyancy.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-25T19:19:01.588Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "FXWater4Advanced.shader",
+              "DocumentMoniker": "C:\\Users\\Elmer Vasquez\\Desktop\\UnrealtorDemo\\CTIN583_Final-main\\Assets\\Prototypes\\Original Prototype\\Exterior_swimming_pool\\Water\\Shaders\\FXWater4Advanced.shader",
+              "RelativeDocumentMoniker": "..\\Desktop\\UnrealtorDemo\\CTIN583_Final-main\\Assets\\Prototypes\\Original Prototype\\Exterior_swimming_pool\\Water\\Shaders\\FXWater4Advanced.shader",
+              "ToolTip": "C:\\Users\\Elmer Vasquez\\Desktop\\UnrealtorDemo\\CTIN583_Final-main\\Assets\\Prototypes\\Original Prototype\\Exterior_swimming_pool\\Water\\Shaders\\FXWater4Advanced.shader",
+              "RelativeToolTip": "..\\Desktop\\UnrealtorDemo\\CTIN583_Final-main\\Assets\\Prototypes\\Original Prototype\\Exterior_swimming_pool\\Water\\Shaders\\FXWater4Advanced.shader",
+              "ViewState": "AgIAACIBAACArWZmZqYowE4BAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.002777|",
+              "WhenOpened": "2025-09-18T18:53:16.029Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "Lit.shader",
+              "DocumentMoniker": "C:\\Users\\Elmer Vasquez\\interactive wader shader\\Library\\PackageCache\\com.unity.render-pipelines.universal@7.3.1\\Shaders\\Lit.shader",
+              "RelativeDocumentMoniker": "Library\\PackageCache\\com.unity.render-pipelines.universal@7.3.1\\Shaders\\Lit.shader",
+              "ToolTip": "C:\\Users\\Elmer Vasquez\\interactive wader shader\\Library\\PackageCache\\com.unity.render-pipelines.universal@7.3.1\\Shaders\\Lit.shader",
+              "RelativeToolTip": "Library\\PackageCache\\com.unity.render-pipelines.universal@7.3.1\\Shaders\\Lit.shader",
+              "ViewState": "AgIAAGIAAAAAYDMzMzPbvwAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.002777|",
+              "WhenOpened": "2025-09-17T20:35:58.392Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "simpleWaterShader.shader",
+              "DocumentMoniker": "C:\\Users\\Elmer Vasquez\\interactive wader shader\\Assets\\Materials\\simpleWaterShader.shader",
+              "RelativeDocumentMoniker": "Assets\\Materials\\simpleWaterShader.shader",
+              "ToolTip": "C:\\Users\\Elmer Vasquez\\interactive wader shader\\Assets\\Materials\\simpleWaterShader.shader",
+              "RelativeToolTip": "Assets\\Materials\\simpleWaterShader.shader",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAUAAAA3AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.002777|",
+              "WhenOpened": "2025-09-18T06:23:50.907Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

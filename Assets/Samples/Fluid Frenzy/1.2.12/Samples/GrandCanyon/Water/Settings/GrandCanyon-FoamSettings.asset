@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 692283ee19ebf944798a01e076103ecd, type: 3}
+  m_Name: GrandCanyon-FoamSettings
+  m_EditorClassIdentifier: 
+  version: 1
+  textureSize: {x: 2048, y: 2048}
+  applyPressureFoam: 1
+  pressureRange: {x: 0.2870486, y: 0.41428915}
+  pressureIncreaseAmount: 2.56
+  exponentialDecayRate: 0.25
+  linearDecayRate: 0.125
+  applyWaveFoam: 1
+  waveAngleRange: {x: 0.7890676, y: 1}
+  waveAngleIncreaseAmount: 0
+  waveHeightIncreaseAmount: 6.25
+  waveExponentialDecayRate: 0
+  waveLinearDecayRate: 0
+  applyShallowFoam: 0
+  shallowFoamAmount: 1
+  shallowVelocityRange: {x: 0, y: 10}
+  shallowDepth: 0
+  applyTurbulenceFoam: 0
+  turbulenceFoamAmount: 1

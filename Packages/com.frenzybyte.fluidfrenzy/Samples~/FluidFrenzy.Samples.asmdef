@@ -1,0 +1,39 @@
+{
+    "name": "FluidFrenzySamples",
+    "rootNamespace": "FluidFrenzy.Samples",
+    "references": [
+        "GUID:5cdc6c1ecb5b4944587f89d2c5533703",
+        "GUID:9dfdb9595e70aaf46ac6cf05f4962478",
+        "GUID:d60799ab2a985554ea1a39cd38695018",
+        "GUID:df380645f10b7bc4b97d4f5eb6303d95",
+        "GUID:3eae0364be2026648bf74846acb8a731",
+        "GUID:15fc0a57446b3144c949da3e2b9737a9",
+        "GUID:c579267770062bf448e75eb160330b7f",
+        "GUID:457756d89b35d2941b3e7b37b4ece6f1"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [
+        {
+            "name": "com.unity.postprocessing",
+            "expression": "1",
+            "define": "FLUIDFRENZY_POSTPROCESSING"
+        },
+        {
+            "name": "com.unity.render-pipelines.universal",
+            "expression": "",
+            "define": "FLUIDFRENZY_SAMPLES_URP_SUPPORT"
+        },
+        {
+            "name": "com.unity.render-pipelines.high-definition",
+            "expression": "",
+            "define": "FLUIDFRENZY_SAMPLES_HDRP_SUPPORT"
+        }
+    ],
+    "noEngineReferences": false
+}
